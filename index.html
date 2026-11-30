@@ -665,6 +665,121 @@
     .lines .hand { font-size: 1.5rem; text-transform: uppercase; }
     .lines p { color: var(--ink-2); line-height: 32px; }
 
+    /* ── 便條紙：實用資訊 ── */
+    .memo {
+      margin-top: 12px;
+      max-width: 470px;
+      background: #fffbe8;
+      border: 2px solid var(--ink);
+      padding: 6px 12px;
+      box-shadow: 3px 3px 0 rgba(44, 71, 145, .12);
+      text-align: left;
+      font-size: .86rem;
+    }
+
+    .stop.r .memo { margin-left: auto; }
+    .memo > div { display: grid; grid-template-columns: 4.8em 1fr; gap: 8px; padding: 5px 0; border-bottom: 1px dashed #eadfb4; }
+    .memo > div:last-child { border-bottom: 0; }
+    .memo dt { font-weight: 700; color: var(--tape-ink); font-size: .78rem; padding-top: 1px; }
+    .memo dd { color: #3d4253; line-height: 1.55; }
+
+    /* ── 小拍立得 ── */
+    .thumbs { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+    .stop.r .thumbs { justify-content: flex-end; }
+
+    .thumb {
+      display: block;
+      width: 118px;
+      background: #fff;
+      padding: 5px 5px 4px;
+      border: 1px solid #e3e7f1;
+      box-shadow: 2px 3px 8px rgba(44, 71, 145, .14);
+      transform: rotate(var(--r, -2deg));
+      text-decoration: none;
+      transition: transform .15s;
+    }
+
+    .thumb:hover { transform: rotate(0) scale(1.05); }
+    .thumb img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: var(--soft); }
+    .thumb span { display: block; font-size: .7rem; line-height: 1.3; text-align: center; color: #5d6375; margin-top: 4px; }
+
+    /* ── 當天小資訊 ── */
+    .brief { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: -6px 0 28px; }
+
+    .chip {
+      font-size: .8rem;
+      font-weight: 700;
+      padding: 2px 11px;
+      border: 2px solid var(--ink-3);
+      border-radius: 999px;
+      background: #fff;
+    }
+
+    .brief-memo {
+      flex-basis: 100%;
+      margin-top: 4px;
+      background: #fff8dc;
+      border-left: 4px solid var(--tape);
+      padding: 7px 12px;
+      font-size: .93rem;
+      color: #6b5216;
+    }
+
+    .brief-memo::before { content: '✎ '; }
+
+    /* ── 自由日口袋名單 ── */
+    .ideas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .idea {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 12px;
+      align-items: start;
+      background: #fff;
+      border: 2.5px solid var(--ink);
+      padding: 8px;
+      transform: rotate(var(--r, 0deg));
+      box-shadow: 3px 4px 0 rgba(44, 71, 145, .12);
+    }
+
+    .idea img, .idea-ico { width: 112px; height: 112px; object-fit: cover; display: block; background: var(--soft); }
+    .idea-ico { display: grid; place-items: center; }
+    .idea-ico svg { width: 60%; height: 60%; color: var(--ink); fill: none; stroke: currentColor; stroke-width: 2.4; }
+    .idea h4 { font-family: var(--f-hand); font-weight: 400; font-size: 1.15rem; line-height: 1.25; text-transform: uppercase; }
+    .idea p { font-size: .85rem; color: #4b5060; margin-top: 4px; line-height: 1.5; }
+
+    /* ── 封面拼貼照片 ── */
+    .collage { display: flex; justify-content: center; align-items: flex-start; gap: 4px; margin: 26px 0 6px; flex-wrap: wrap; }
+
+    .pola {
+      width: 138px;
+      background: #fff;
+      padding: 7px 7px 6px;
+      box-shadow: 2px 4px 12px rgba(44, 71, 145, .18);
+      transform: rotate(var(--r)) translateY(var(--y, 0));
+      position: relative;
+      margin: 0 -2px;
+    }
+
+    .pola img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; }
+    .pola span { display: block; font-family: var(--f-script); font-size: 1.15rem; text-align: center; color: var(--ink); line-height: 1.2; margin-top: 4px; }
+    .pola .tape { position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-5deg); width: 54px; height: 16px; padding: 0; }
+
+    /* ── 實用資訊 ── */
+    .tips { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+
+    .tip {
+      background: #fff;
+      border: 2px solid var(--ink);
+      padding: 10px 12px;
+      box-shadow: 2px 3px 0 rgba(44, 71, 145, .1);
+    }
+
+    .tip b { display: block; font-family: var(--f-big); font-weight: 500; letter-spacing: .5px; font-size: .95rem; }
+    .tip b small { font-family: var(--f-body); font-weight: 700; color: var(--ink-2); margin-left: 6px; font-size: .8rem; letter-spacing: 0; }
+    .tip p { font-size: .86rem; color: #4b5060; margin-top: 3px; line-height: 1.5; }
+    .tip a { color: var(--ink-2); font-weight: 700; }
+
     /* 頁尾裝飾 */
     .page-foot {
       display: flex;
@@ -755,6 +870,16 @@
       .ticket b { font-size: .95rem; }
       .ticket small { font-size: .74rem; }
       .freeday { grid-template-columns: 1fr; }
+      .memo { font-size: .82rem; padding: 5px 10px; }
+      .memo > div { grid-template-columns: 1fr; gap: 0; }
+      .thumb { width: 96px; }
+      .thumbs { gap: 8px; }
+      .ideas { grid-template-columns: 1fr; }
+      .idea { grid-template-columns: 88px 1fr; }
+      .idea img, .idea-ico { width: 88px; height: 88px; }
+      .pola { width: 31%; max-width: 118px; }
+      .pola span { font-size: .95rem; }
+      .pola:nth-child(n+4) { display: none; }
       .freeday .fcol { display: none; }
     }
 
@@ -1027,6 +1152,8 @@
       </div>
     </div>
 
+    <div class="collage" id="collage"></div>
+
     <div class="overview-title">
       <span class="tape">ROUTE</span>
       <span class="big">行程總覽</span>
@@ -1137,6 +1264,21 @@
           </details>
         </div>
       </div>
+
+      <!-- 實用資訊 -->
+      <h2 class="sub-h">ⓘ 實用資訊 Good to know</h2>
+      <div class="tips">
+        <div class="tip"><b>TIME<small>時差</small></b><p>冬天台灣比倫敦快 8 小時。倫敦 12:00 = 台灣 20:00。</p></div>
+        <div class="tip"><b>WEATHER<small>天氣</small></b><p>1 月約 3–8°C，常下毛毛雨、風大。約 16:00 天黑，洋蔥式穿搭＋防水外套＋好走的鞋。</p></div>
+        <div class="tip"><b>TRANSPORT<small>交通</small></b><p>地鐵、公車、DLR 直接用感應信用卡或手機（Apple Pay）進出站，有每日扣款上限，不用另買 Oyster。進出站要用<strong>同一張卡 / 同一支手機</strong>。</p></div>
+        <div class="tip"><b>MONEY<small>付款</small></b><p>英鎊 GBP。幾乎都能刷卡，市集小攤可以備一點現金。</p></div>
+        <div class="tip"><b>PLUG<small>插座</small></b><p>230V，英式三孔（G 型），記得帶轉接頭。</p></div>
+        <div class="tip"><b>TIPPING<small>小費</small></b><p>餐廳帳單常已含 12.5% 服務費（service charge），先看帳單再決定。</p></div>
+        <div class="tip"><b>TAX FREE<small>退稅</small></b><p>英國 2021 年起取消觀光客購物退稅，價格就是最終價格。</p></div>
+        <div class="tip"><b>SUNDAY<small>週日營業</small></b><p>大型商店週日只能營業約 6 小時（多為 11:00/12:00–17:00/18:00）。</p></div>
+        <div class="tip"><b>ETA<small>入境許可</small></b><p>官方申請管道是 <a href="https://www.gov.uk/eta" target="_blank" rel="noopener">GOV.UK</a> 或 UK ETA App，費用以官網為準。</p></div>
+        <div class="tip"><b>EMERGENCY<small>緊急</small></b><p>報警 / 救護 999。駐英國台北代表處急難救助電話可在外交部「領事事務局」網站查詢，建議先存在手機。</p></div>
+      </div>
     </section>
 
     <!-- 每日行程由下方 JS 產生 -->
@@ -1232,9 +1374,13 @@
          icon    總覽小卡圖示
          quote   黃色手寫小語（英文較好看）
          deco    頁尾裝飾圖示
+         brief   當天小資訊（日落、天氣…）
+         memo    當天手寫備註
+         ideas   自由日口袋名單 [{ photo, title, text }]
          stops   行程清單，兩種寫法：
            景點  { t:'13:00', d:'12/30'(選填,跨日用), icon:'masks', title:'...',
-                   notes:['...'], warn:'紅字提醒', opt:'可去可不去', todo:'cabaret', tape:'貼紙字' }
+                   notes:['...'], warn:'紅字提醒', opt:'可去可不去', todo:'cabaret', tape:'貼紙字',
+                   photo:'照片代號', more:['小照片代號'], info:[['標籤','內容'], ...] }
            交通  { move:'tube' | 'rail' | 'flight', title:'→ 目的地', sub:'說明', tape:'TUBE' }
        可用圖示：plane suitcase hotel market masks fireworks parade arcade clapper camera
                  houses flower hanger museum trafalgar lantern train minster wall dino
@@ -1244,113 +1390,173 @@
       {
         id: 'd1', label: 'Day 1–2', dates: ['2026-12-29', '2026-12-30'],
         title: '出發！飛往倫敦', icon: 'plane', quote: 'here we go!', deco: 'bus',
+        brief: ['日落 約 16:00', '氣溫 約 3–8°C', '台灣比倫敦快 8 小時'],
+        memo: '長途飛行後第一天，行程排輕鬆一點。手機記得先把時區改成倫敦。',
         stops: [
-          { d: '12/29', t: '23:00', icon: 'plane', title: '桃園機場 T2 出發', notes: ['阿聯酋航空 EK367 → 杜拜'] },
+          { d: '12/29', t: '23:00', icon: 'plane', title: '桃園機場 T2 出發', notes: ['阿聯酋航空 EK367 → 杜拜'],
+            info: [['報到', '建議起飛前 2.5–3 小時到機場'], ['行李', '托運直掛倫敦，杜拜轉機不用領行李']] },
           { move: 'flight', title: 'EK367 · TPE → DXB', sub: '飛行約 9 小時 45 分', tape: 'FLY' },
-          { d: '12/30', t: '04:45', icon: 'suitcase', photo: 'dxb', title: '杜拜 DXB 轉機', notes: ['轉機 3 小時 · 行李直掛', '07:45 EK001 起飛'] },
+          { d: '12/30', t: '04:45', icon: 'suitcase', photo: 'dxb', title: '杜拜 DXB 轉機', notes: ['轉機 3 小時 · 行李直掛', '07:45 EK001 起飛'],
+            info: [['轉機', '跟著紫色「Transfers / Connections」指標走，重新安檢'], ['航廈', '阿聯酋航空都在 T3，免費 Wi-Fi']] },
           { move: 'flight', title: 'EK001 · DXB → LHR', sub: '飛行約 7 小時 55 分', tape: 'FLY' },
-          { t: '11:40', icon: 'plane', photo: 'heathrow', title: '抵達倫敦希斯洛機場 T3', notes: ['入境、領行李'], tape: 'HELLO LONDON' },
-          { t: '15:30', icon: 'hotel', photo: 'hotel', title: '飯店 Check-in', notes: ['Cove – Landmark Pinnacle, Canary Wharf'] },
-          { t: '17:00', icon: 'market', photo: 'southbank', title: 'Southbank Centre Winter Market', notes: ['泰晤士河南岸聖誕市集'] },
+          { t: '11:40', icon: 'plane', photo: 'heathrow', more: ['elizabethline'], title: '抵達倫敦希斯洛機場 T3', notes: ['入境、領行李'], tape: 'HELLO LONDON',
+            info: [['入境', '台灣護照（有 ETA）可走 ePassport 自動通關閘門'], ['去飯店', 'Heathrow Terminals 2 & 3 站搭 Elizabeth line 到 Canary Wharf，約 50–60 分（部分班次需在 Paddington 轉車）'], ['付款', '直接用感應信用卡 / Apple Pay 進出站']] },
+          { t: '15:30', icon: 'hotel', photo: 'hotel', more: ['canarywharf'], title: '飯店 Check-in', notes: ['Cove – Landmark Pinnacle, Canary Wharf'],
+            info: [['最近車站', 'Heron Quays、South Quay（DLR）· Canary Wharf（Jubilee / Elizabeth line）'], ['採買', 'Canary Wharf 商場內有超市（Waitrose 等）和餐廳']] },
+          { t: '17:00', icon: 'market', photo: 'southbank', more: ['londoneye', 'westminster'], title: 'Southbank Centre Winter Market', notes: ['泰晤士河南岸聖誕市集'],
+            info: [['交通', 'Waterloo 站，或 Embankment 站走 Golden Jubilee Bridge 過河'], ['必吃', '熱紅酒 mulled wine、起司 raclette、吉拿棒'], ['順遊', '沿河散步看倫敦眼與大笨鐘夜景']] },
         ]
       },
       {
         id: 'd3', label: 'Day 3', dates: ['2026-12-31'],
         title: 'Cabaret + 跨年煙火', icon: 'fireworks', quote: "new year's eve!", deco: 'bigben',
+        brief: ['日落 約 16:00', '跨年夜很冷，多穿一層', '地鐵通宵營運'],
+        memo: '下午看劇、傍晚回飯店休息補眠，晚上留體力等午夜煙火。',
         stops: [
           { t: '11:30', icon: 'hotel', title: '飯店出發' },
           { move: 'tube', title: '→ Embankment', sub: '搭地鐵 約 30 min' },
-          { t: '13:00', icon: 'masks', photo: 'playhouse', title: 'Cabaret', notes: ['Kit Kat Club at the Playhouse Theatre', '演出約 2 hr 45 min'], todo: 'cabaret' },
+          { t: '13:00', icon: 'masks', photo: 'playhouse', title: 'Cabaret', notes: ['Kit Kat Club at the Playhouse Theatre', '演出約 2 hr 45 min'], todo: 'cabaret',
+            info: [['車站', 'Embankment 站出來走 2 分鐘'], ['提早到', '開演前約 1 小時開放入場，有 pre-show 表演可以看'], ['規定', '手機鏡頭會貼貼紙，全程禁止拍照'], ['穿搭', '鼓勵盛裝打扮，劇院有衣帽間']] },
           { move: 'tube', title: '16:00 返回飯店', sub: '搭地鐵 約 40 min' },
-          { t: '16:40', icon: 'meal', title: '飯店休息 · 吃晚餐' },
-          { t: '待定', icon: 'fireworks', photo: 'fireworks', title: '跨年煙火觀賞區', notes: ['入場入口：Charing Cross 或 Embankment'], warn: '沒辦法從南岸過橋通過', todo: 'nye', tape: 'HAPPY NEW YEAR' },
+          { t: '16:40', icon: 'meal', title: '飯店休息 · 吃晚餐',
+            info: [['準備', '行動電源充飽、帶暖暖包、穿好走的鞋'], ['輕裝', '觀賞區會安檢，避免帶大包包']] },
+          { t: '待定', icon: 'fireworks', photo: 'fireworks', more: ['bigben'], title: '跨年煙火觀賞區', notes: ['入場入口：Charing Cross 或 Embankment'], warn: '沒辦法從南岸過橋通過', todo: 'nye', tape: 'HAPPY NEW YEAR',
+            info: [['入場', '依票面時間入場，區域滿了會提早關閉，建議早點到'], ['煙火', '午夜 12:00 開始，約 10–15 分鐘'], ['散場', '人潮非常多，附近車站可能只出不進；可往遠一點的車站走'], ['回飯店', '跨年夜地鐵通宵營運，Jubilee line 回 Canary Wharf']] },
         ]
       },
       {
         id: 'd4', label: 'Day 4', dates: ['2027-01-01'],
         title: '元旦遊行 + Covent Garden + Leicester Square', icon: 'parade', quote: 'happy new year!', deco: 'phone',
+        brief: ['日落 約 16:00', '元旦店家可能提早打烊', '跨年後睡飽再出門'],
+        memo: '元旦早上補眠，下午看遊行後一路往東逛到 Covent Garden 和 Leicester Square。',
         stops: [
           { t: '14:00', icon: 'hotel', title: '飯店出發' },
           { move: 'tube', title: '→ Green Park', sub: '搭地鐵 約 30 min' },
-          { t: '15:00', icon: 'parade', photo: 'parade', title: '元旦遊行 New Year’s Day Parade', notes: ['找觀賞位置（Piccadilly 或 Regent Street）', '遊行時間 13:00 ~ 16:30'] },
-          { t: '16:30', icon: 'arcade', photo: 'covent', title: 'Covent Garden' },
-          { t: '18:30', icon: 'clapper', photo: 'leicester', title: 'Leicester Square' },
+          { t: '15:00', icon: 'parade', photo: 'parade', title: '元旦遊行 New Year’s Day Parade', notes: ['找觀賞位置（Piccadilly 或 Regent Street）', '遊行時間 13:00 ~ 16:30'],
+            info: [['路線', 'Piccadilly → Piccadilly Circus → Regent Street → Trafalgar Square → Whitehall'], ['觀賞', '路邊站位免費，看台座位要另外買票'], ['內容', '樂隊、啦啦隊、花車，很多來自美國的高中樂隊']] },
+          { t: '16:30', icon: 'arcade', photo: 'covent', more: ['nealsyard'], title: 'Covent Garden',
+            info: [['必看', '西廣場的街頭表演、Apple Market 手作攤位、聖誕裝飾'], ['順遊', 'Neal’s Yard 彩色小巷，走路 5 分鐘'], ['車站', 'Covent Garden 站人多時可能限制進出，可改走 Leicester Square 站']] },
+          { t: '18:30', icon: 'clapper', photo: 'leicester', more: ['tkts', 'chinatown'], title: 'Leicester Square',
+            info: [['特色', '電影首映會場地 Odeon，旁邊有 LEGO Store、M&M’s World'], ['看劇', '廣場上的 TKTS 售票亭可買當日折扣劇票'], ['晚餐', '旁邊就是 Chinatown 中國城']] },
         ]
       },
       {
         id: 'd5', label: 'Day 5', dates: ['2027-01-02'],
         title: 'Portobello Road Market + Notting Hill', icon: 'houses', quote: 'pastel houses & little treasures', deco: 'camera',
+        brief: ['日落 約 16:00', '週六是 Portobello 主市集日', '帶點現金'],
+        memo: '週六是古董攤最多的一天。想拍彩色房子要趁天亮，15:30 之後光線就很暗了。',
         stops: [
           { t: '12:00', icon: 'hotel', title: '飯店出發' },
           { move: 'tube', title: '→ Notting Hill Gate', sub: '搭地鐵 約 40 min' },
-          { t: '13:00', icon: 'camera', photo: 'portobello', title: 'Portobello Road Market', notes: ['古董、復古服飾、二手商品'] },
-          { t: '15:30', icon: 'houses', photo: 'nottinghill', title: 'Notting Hill 街區散步' },
+          { t: '13:00', icon: 'camera', photo: 'portobello', title: 'Portobello Road Market', notes: ['古董、復古服飾、二手商品'],
+            info: [['順序', '從 Notting Hill Gate 端進去：先古董 → 蔬果攤 → 高架橋下的復古衣'], ['拍照', '86 號紅色的 Alice’s 古董店是經典拍照點'], ['小提醒', '部分攤位只收現金，可以小小殺價']] },
+          { t: '15:30', icon: 'houses', photo: 'nottinghill', more: ['nhbookshop'], title: 'Notting Hill 街區散步',
+            warn: '16:00 左右天黑，想拍彩色房子建議提早到 14:30',
+            info: [['彩色房子', 'Lancaster Road、Elgin Crescent、St Luke’s Mews'], ['電影場景', '《新娘百分百》的書店：The Notting Hill Bookshop（13 Blenheim Crescent）'], ['車站', '回程可從 Ladbroke Grove 或 Notting Hill Gate 搭車']] },
         ]
       },
       {
         id: 'd6', label: 'Day 6', dates: ['2027-01-03'],
         title: '東倫敦市集日', icon: 'market', quote: 'sunday market hopping', deco: 'flower',
+        brief: ['日落 約 16:00', '週日市集日', '週日大型商店營業時間較短'],
+        memo: 'Brick Lane 和 Spitalfields 只隔 5 分鐘路程，可以邊吃邊逛。',
         stops: [
           { t: '11:00', icon: 'hotel', title: '飯店出發' },
           { move: 'tube', title: '→ Hoxton', sub: '搭地鐵 約 20 min' },
-          { t: '11:30', icon: 'flower', photo: 'columbia', title: 'Columbia Road Flower Market', opt: '可去可不去' },
-          { t: '14:00', icon: 'hanger', photo: 'bricklane', title: 'Brick Lane', notes: ['復古服飾、二手商品、街頭小吃'] },
-          { t: '18:00', icon: 'market', photo: 'spitalfields', title: 'Old Spitalfields Market', notes: ['室內市集、設計小物、服飾'] },
+          { t: '11:30', icon: 'flower', photo: 'columbia', title: 'Columbia Road Flower Market', opt: '可去可不去',
+            info: [['時間', '只有週日營業，大約 08:00–15:00'], ['車站', 'Hoxton 站（Overground）走約 10 分鐘'], ['小技巧', '接近收攤時攤販會喊價大特價']] },
+          { t: '14:00', icon: 'hanger', photo: 'bricklane', more: ['beigel', 'streetart'], title: 'Brick Lane', notes: ['復古服飾、二手商品、街頭小吃'],
+            info: [['週日限定', 'Sunday Upmarket（Old Truman Brewery）、Backyard Market 小吃攤'], ['必吃', 'Beigel Bake 24 小時貝果店的鹹牛肉貝果 salt beef bagel'], ['古著', 'Brick Lane Vintage Market、Cheshire Street 的 Beyond Retro'], ['街頭藝術', 'Hanbury Street、Fashion Street 一帶塗鴉牆']] },
+          { t: '18:00', icon: 'market', photo: 'spitalfields', title: 'Old Spitalfields Market', notes: ['室內市集、設計小物、服飾'],
+            warn: '週日攤位大約 17:00 收攤，18:00 到可能只剩餐廳；建議跟 Brick Lane 對調或提早來',
+            info: [['車站', 'Liverpool Street 站走 5 分鐘'], ['晚餐', '市場周邊餐廳很多，Shoreditch 的 Dishoom 印度菜很有名（要排隊）']] },
         ]
       },
       {
         id: 'd7', label: 'Day 7', dates: ['2027-01-04'],
         title: 'British Museum + Trafalgar Square + Soho', icon: 'museum', quote: 'a day full of history', deco: 'lantern',
+        brief: ['日落 約 16:00', '博物館免費入場', '建議先上官網預約'],
+        memo: '大英博物館很大，先挑想看的展廳再進去。傍晚到 Soho 剛好看街上的燈飾。',
         stops: [
           { t: '11:00', icon: 'hotel', title: '飯店出發' },
           { move: 'tube', title: '→ Tottenham Court Rd', sub: '搭地鐵 約 20 min' },
-          { t: '11:30', icon: 'museum', photo: 'britishmuseum', title: 'British Museum 大英博物館', notes: ['埃及館、羅塞塔石碑、希臘羅馬展區、大中庭', '建議預留 2.5 – 3 小時'] },
-          { t: '16:30', icon: 'trafalgar', photo: 'trafalgar', title: 'Trafalgar Square' },
-          { t: '17:00', icon: 'lantern', photo: 'soho', title: 'Soho', notes: ['Carnaby Street', 'Chinatown'] },
+          { t: '11:30', icon: 'museum', photo: 'britishmuseum', more: ['rosetta', 'mummy', 'parthenon'], title: 'British Museum 大英博物館', notes: ['埃及館、羅塞塔石碑、希臘羅馬展區、大中庭', '建議預留 2.5 – 3 小時'],
+            info: [['開放', '每天 10:00–17:00（週五較晚）· 免費，建議官網預約時段'], ['必看', '羅塞塔石碑（Room 4）、木乃伊（Room 62–63）、帕德嫩神殿雕刻（Room 18）、路易斯西洋棋（Room 40）'], ['小提醒', '入口有包包安檢，大行李不能帶入']] },
+          { t: '16:30', icon: 'trafalgar', photo: 'trafalgar', more: ['nationalgallery', 'xmastree'], title: 'Trafalgar Square',
+            info: [['順遊', '國家美術館 National Gallery 免費，約開到 18:00，可看梵谷《向日葵》'], ['季節限定', '挪威贈送的聖誕樹通常擺到 1 月初'], ['暖身', 'St Martin-in-the-Fields 地下室咖啡廳']] },
+          { t: '17:00', icon: 'lantern', photo: 'soho', more: ['liberty', 'chinatown'], title: 'Soho', notes: ['Carnaby Street', 'Chinatown'],
+            info: [['逛街', 'Carnaby Street 冬季燈飾、都鐸式建築的 Liberty 百貨、Regent Street 的 Hamleys 玩具店'], ['晚餐', 'Chinatown：四季烤鴨 Four Seasons、港式點心、雞蛋仔']] },
         ]
       },
       {
         id: 'd8', label: 'Day 8', dates: ['2027-01-05'],
         title: 'York 約克一日遊', icon: 'minster', quote: 'a little trip up north', deco: 'train',
+        brief: ['York 日落 約 15:55', '比倫敦更冷，注意保暖', '火車票越早買越便宜'],
+        memo: '約克古城很小，全程走路就好。冬天天黑早，城牆建議排在最前面。',
         stops: [
           { t: '11:00', icon: 'hotel', title: '飯店出發' },
           { move: 'tube', title: '→ King’s Cross St Pancras', sub: '搭地鐵 約 45 min' },
-          { t: '11:45', icon: 'train', photo: 'kingscross', title: 'King’s Cross → York', notes: ['搭 LNER 直達火車'] },
+          { t: '11:45', icon: 'train', photo: 'kingscross', more: ['platform934'], title: 'King’s Cross → York', notes: ['搭 LNER 直達火車'],
+            info: [['車票', 'LNER 官網 / App 買 Advance 票較便宜，但只能搭指定班次'], ['拍照', '西大廳的「9¾ 月台」推車免費拍照（常要排隊），旁邊有哈利波特商店']] },
           { move: 'rail', title: 'LNER 直達 York', sub: '約 2 hr', tape: 'LNER' },
-          { t: '13:45', icon: 'minster', photo: 'yorkminster', title: '約克大教堂 York Minster' },
-          { t: '14:30', icon: 'houses', photo: 'shambles', title: 'The Shambles' },
-          { t: '16:30', icon: 'wall', photo: 'yorkwalls', title: '約克城牆 City Walls', notes: ['老城區散步'] },
-          { t: '17:30', icon: 'train', title: 'York → King’s Cross', notes: ['搭 LNER 直達火車 約 2 hr'] },
+          { t: '13:45', icon: 'minster', photo: 'yorkminster', title: '約克大教堂 York Minster',
+            info: [['門票', '需購票（票券通常 12 個月內可重複入場），登塔另外收費'], ['必看', '巨大的東側彩繪玻璃 Great East Window'], ['小提醒', '冬季下午會提早停止入場，以官網為準']] },
+          { t: '14:30', icon: 'houses', photo: 'shambles', more: ['bettys', 'stonegate'], title: 'The Shambles',
+            info: [['特色', '中世紀木造房子歪歪斜斜，很像哈利波特的斜角巷'], ['逛逛', 'Shambles Market 小吃、魔法主題商店'], ['下午茶', 'Bettys Café Tea Rooms（要排隊），招牌是 Fat Rascal 司康']] },
+          { t: '16:30', icon: 'wall', photo: 'yorkwalls', title: '約克城牆 City Walls', notes: ['老城區散步'],
+            warn: '城牆步道天黑就關閉（1 月約 16:00），建議改到大教堂之前先走',
+            info: [['推薦段', 'Bootham Bar → Monk Bar，可以從城牆上看大教堂'], ['費用', '免費；結冰或下雪時可能暫停開放']] },
+          { t: '17:30', icon: 'train', title: 'York → King’s Cross', notes: ['搭 LNER 直達火車 約 2 hr'],
+            info: [['車站', 'York 站就在城牆外，從老城區走約 10–15 分鐘']] },
         ]
       },
       {
         id: 'd9', label: 'Day 9', dates: ['2027-01-06'],
         title: 'Natural History Museum + V&A + COME ALIVE!', icon: 'tent', quote: 'dinosaurs & a circus night', deco: 'dino',
+        brief: ['日落 約 16:05', '博物館都免費', 'South Kensington 站有地下通道直通'],
+        memo: '兩間博物館就在對面，從 South Kensington 站的地下通道走過去不怕下雨。',
         stops: [
           { t: '11:00', icon: 'hotel', title: '飯店出發' },
           { move: 'tube', title: '→ South Kensington', sub: '搭地鐵 約 40 min' },
-          { t: '11:40', icon: 'dino', photo: 'nhm', title: 'Natural History Museum 自然史博物館' },
-          { t: '15:30', icon: 'vase', photo: 'va', title: 'V&A Museum' },
+          { t: '11:40', icon: 'dino', photo: 'nhm', more: ['dinosaur', 'nhmrink'], title: 'Natural History Museum 自然史博物館',
+            info: [['開放', '每天 10:00–17:50 · 免費，建議官網預約時段'], ['必看', '大廳的藍鯨骨架 Hope、恐龍館的暴龍、穿過地球的手扶梯'], ['冬季限定', '館外溜冰場（通常開到 1 月，需購票）']] },
+          { t: '15:30', icon: 'vase', photo: 'va', more: ['vacast', 'vacafe'], title: 'V&A Museum',
+            info: [['開放', '每天 10:00–17:45（週五到 22:00）· 免費'], ['必看', '石膏像大廳 Cast Courts、珠寶館、時裝館'], ['下午茶', '全世界第一間博物館咖啡廳，維多利亞風的三個房間超美']] },
           { t: '18:30', icon: 'pin', title: '出發前往 Empress Museum' },
           { move: 'tube', title: '→ Empress Museum', sub: '搭地鐵 約 30 min' },
-          { t: '19:30', icon: 'tent', title: 'COME ALIVE!', notes: ['Empress Museum', '可以提前抵達參觀', '演出約 100 min'], todo: 'comealive', tape: 'SHOWTIME' },
+          { t: '19:30', icon: 'tent', title: 'COME ALIVE!', notes: ['Empress Museum', '可以提前抵達參觀', '演出約 100 min'], todo: 'comealive', tape: 'SHOWTIME',
+            info: [['節目', '《大娛樂家 The Greatest Showman》主題馬戲表演'], ['地點', 'Earls Court，最近車站 West Brompton / Earls Court'], ['小提醒', '場內有酒吧和拍照區，提早到可以先逛']] },
         ]
       },
       {
         id: 'd10', label: 'Day 10', dates: ['2027-01-07'],
         title: '自由日 · 待安排', icon: 'note', quote: 'free day, wander anywhere', deco: 'phone',
+        brief: ['日落 約 16:05', '1 月是冬季折扣季'],
+        memo: '還沒排的一天，下面是幾個離飯店近、或之前沒排到的口袋名單。',
+        ideas: [
+          { photo: 'towerbridge', title: '倫敦塔 & 倫敦塔橋', text: '看皇冠珠寶、走塔橋玻璃步道。Canary Wharf 搭 DLR 到 Tower Gateway 很近。' },
+          { photo: 'westminster', title: '西敏寺 & 大笨鐘', text: '國會大廈、西敏寺、白廳一路走到唐寧街。' },
+          { photo: 'greenwich', title: 'Greenwich 格林威治', text: '飯店搭 DLR 約 10 分鐘：本初子午線、Cutty Sark 帆船、格林威治市集。' },
+          { photo: 'borough', title: 'Borough Market + Sky Garden', text: '倫敦最有名的美食市集（週四有開）；Sky Garden 免費空中花園需提前預約。' },
+          { photo: 'selfridges', title: '冬季折扣購物', text: 'Oxford Street、Selfridges、Harrods、Liberty，1 月是折扣季。' },
+        ],
         stops: []
       },
       {
         id: 'd11', label: 'Day 11', dates: ['2027-01-08', '2027-01-09'],
         title: '回程 · 再見倫敦', icon: 'suitcase', quote: 'until next time, london', deco: 'home',
+        brief: ['飯店 11:00 前退房', '起飛前 3 小時到機場', '英國已取消退稅'],
+        memo: 'Canary Wharf 搭 Elizabeth line 到 Liverpool Street 只要幾站，行李多也很方便。',
         stops: [
-          { t: '10:00', icon: 'suitcase', title: '飯店 Check-out' },
+          { t: '10:00', icon: 'suitcase', title: '飯店 Check-out',
+            info: [['小提醒', '英國 2021 年起取消觀光客購物退稅（VAT refund），不用留收據跑退稅'], ['行李', '液體、行動電源照航空規定分裝']] },
           { t: '10:30', icon: 'hotel', title: '飯店出發' },
           { move: 'tube', title: '→ Liverpool Street', sub: '搭地鐵 約 10 min' },
-          { t: '11:00', icon: 'train', photo: 'liverpoolst', title: 'Liverpool Street → Stansted Airport' },
+          { t: '11:00', icon: 'train', photo: 'liverpoolst', title: 'Liverpool Street → Stansted Airport',
+            info: [['車票', 'Stansted Express 要另外買票（官網 / App 預購較便宜），感應卡和 Oyster 不能用'], ['班次', '約每 15–30 分鐘一班']] },
           { move: 'rail', title: 'Stansted Express', sub: '約 50 min', tape: 'EXPRESS' },
-          { t: '12:00', icon: 'plane', photo: 'stansted', title: '抵達斯坦斯特機場 STN' },
+          { t: '12:00', icon: 'plane', photo: 'stansted', title: '抵達斯坦斯特機場 STN',
+            info: [['報到', '阿聯酋航空櫃台通常起飛前 3 小時開放'], ['安檢', 'Stansted 安檢排隊時間不一定，早點進去比較安心']] },
           { t: '14:05', icon: 'plane', title: 'EK066 起飛 → 杜拜', notes: ['飛行約 6 小時 55 分'] },
           { d: '1/9', t: '01:00', icon: 'suitcase', photo: 'dxb', title: '杜拜 DXB 轉機', notes: ['轉機 2 小時 40 分 · 行李直掛', '03:40 EK366 起飛'] },
           { move: 'flight', title: 'EK366 · DXB → TPE', sub: '飛行約 7 小時 55 分', tape: 'FLY' },
@@ -1396,7 +1602,37 @@
       liverpoolst: {"alt": "Liverpool Street 車站", "by": "Steve Daniels", "lic": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:The_concourse_at_Liverpool_Street_Station_-_geograph.org.uk_-_3300445.jpg", "w": 480, "h": 313},
       stansted: {"alt": "斯坦斯特機場", "by": "Richard Vince", "lic": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Terminal_building,_Stansted_Airport_-_geograph.org.uk_-_4908805.jpg", "w": 480, "h": 360},
       heathrow: {"alt": "希斯洛機場 T3", "by": "Mertbiol", "lic": "CC0", "url": "https://commons.wikimedia.org/wiki/File:G-EUUY_-_British_Airways_A320_on_stand_at_London_Heathrow_Terminal_3.jpg", "w": 480, "h": 287},
-      dxb: {"alt": "杜拜機場 T3", "by": "Chris Olszewski", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Dubai_International_Airport_interior_of_Terminal_3,_2019,_04.jpg", "w": 480, "h": 360}
+      dxb: {"alt": "杜拜機場 T3", "by": "Chris Olszewski", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Dubai_International_Airport_interior_of_Terminal_3,_2019,_04.jpg", "w": 480, "h": 360},
+      beigel: {"alt": "Beigel Bake 貝果", "by": "Bex Walton from London, England", "lic": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Beigel_Bake,_Brick_Lane_(33936265604).jpg", "w": 400, "h": 301},
+      bettys: {"alt": "Bettys 下午茶", "by": "Geertivp", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Bettys_Cafe_Tea_Rooms_Stonegate_York.jpg", "w": 400, "h": 225},
+      bigben: {"alt": "大笨鐘", "by": "Bjørn Erik Pedersen", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Big_Ben_at_sunrise,_2016.jpg", "w": 400, "h": 266},
+      canarywharf: {"alt": "Canary Wharf 夜景", "by": "King of Hearts", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Canary_Wharf_from_Limehouse_London_June_2016_HDR.jpg", "w": 400, "h": 225},
+      chinatown: {"alt": "中國城", "by": "Robert Lamb", "lic": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:View_of_Gerrard_Street_framed_in_the_Chinatown_arch_-_geograph.org.uk_-_4436066.jpg", "w": 400, "h": 268},
+      dinosaur: {"alt": "暴龍", "by": "APK", "lic": "CC BY 4.0", "url": "https://commons.wikimedia.org/wiki/File:Natural_History_Museum,_London,_Dinosaur_Gallery_-_closeup.jpg", "w": 400, "h": 327},
+      elizabethline: {"alt": "Elizabeth line", "by": "Amanda Slater", "lic": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Elizabeth_Line_platform_at_Bond_Street_-_2024-08-17.jpg", "w": 400, "h": 323},
+      liberty: {"alt": "Liberty 百貨", "by": "habitatgirl", "lic": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Liberty_of_London.jpg", "w": 400, "h": 300},
+      londoneye: {"alt": "倫敦眼", "by": "Martin Falbisoner", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:London_Eye_at_Night_(long_exposure).JPG", "w": 400, "h": 400},
+      mummy: {"alt": "木乃伊", "by": "APK", "lic": "CC BY 4.0", "url": "https://commons.wikimedia.org/wiki/File:Mummy_of_an_adolescent_boy,_British_Museum.jpg", "w": 400, "h": 278},
+      nationalgallery: {"alt": "國家美術館", "by": ". Ray in Manila", "lic": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:The_National_Gallery,_Trafalgar_Square,_London_(53158780828).jpg", "w": 400, "h": 248},
+      nealsyard: {"alt": "Neal’s Yard", "by": "Mikel Ortega", "lic": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Neal%27s_Yard_Remedies,_Covent_Garden.jpg", "w": 400, "h": 295},
+      nhbookshop: {"alt": "Notting Hill 書店", "by": "Bex Walton", "lic": "CC BY 4.0", "url": "https://commons.wikimedia.org/wiki/File:The_Notting_Hill_Bookshop_-_2025-06-01.jpg", "w": 400, "h": 300},
+      nhmrink: {"alt": "自然史博物館溜冰場", "by": "Lauren", "lic": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Natural_History_Museum_Ice_Rink_-_geograph.org.uk_-_7053738.jpg", "w": 400, "h": 316},
+      parthenon: {"alt": "帕德嫩神殿雕刻", "by": "Wikimedia Commons", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:BM;_RM18_-_GR,_The_Parthenon_Galleries_1_Temple_of_Athena_Parthenos_(447-438_B.C)_%2B_North_Slip_Room,_-Full_Elevation_%26_Viewing_North-.JPG", "w": 400, "h": 300},
+      phonebox: {"alt": "紅色電話亭", "by": "Oleg Yunakov", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Five_classic_red_K6_telephone_boxes_on_a_pavement_in_London.jpg", "w": 400, "h": 300},
+      platform934: {"alt": "9¾ 月台", "by": "Bert Seghers", "lic": "CC0", "url": "https://commons.wikimedia.org/wiki/File:Platform_9_3-4_(King%27s_Cross_station,_London,_2014).jpg", "w": 265, "h": 400},
+      redbus: {"alt": "紅色雙層巴士", "by": "Dietmar Rabich", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:London_(UK),_Bus_--_2010_--_6.jpg", "w": 300, "h": 400},
+      rosetta: {"alt": "羅塞塔石碑", "by": "APK", "lic": "CC BY 4.0", "url": "https://commons.wikimedia.org/wiki/File:Rosetta_Stone,_British_Museum.jpg", "w": 344, "h": 400},
+      selfridges: {"alt": "Selfridges 百貨", "by": "Arild Vågen", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Selfridges_Oxford_Street_store_Mars_2014_01.jpg", "w": 400, "h": 265},
+      stonegate: {"alt": "Stonegate 老街", "by": "Alan Murray-Rust", "lic": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Stonegate,_York_-_geograph.org.uk_-_6343516.jpg", "w": 400, "h": 300},
+      streetart: {"alt": "街頭塗鴉", "by": "Ungry Young Man", "lic": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Star_Yard_car_park.jpg", "w": 400, "h": 400},
+      tkts: {"alt": "TKTS 售票亭", "by": "Andy Roberts", "lic": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:TKTS_Booth,_Leicester_Square_2007-10-03.jpg", "w": 400, "h": 300},
+      towerbridge: {"alt": "倫敦塔橋", "by": "Oleg Yunakov", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Tower_Bridge_spanning_the_River_Thames_in_London_under_a_clear_blue_sky_-_03.jpg", "w": 400, "h": 300},
+      vacafe: {"alt": "V&A 咖啡廳", "by": "Fred Romero from Paris, France", "lic": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:London_-_Victoria_%26_Albert_Museum_(1).jpg", "w": 400, "h": 267},
+      vacast: {"alt": "石膏像大廳", "by": "Sourabh.biswas003", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:PXL_20231218_155438181.MP_Victoria_and_Albert_Museum_Artefacts_46_Ruddock_Family_Cast_Court.jpg", "w": 400, "h": 301},
+      westminster: {"alt": "國會大廈夜景", "by": "Photograph © Andrew Dunn, Website: http://www.andrewdunnphot", "lic": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:PalaceOfWestminsterAtNight.jpg", "w": 400, "h": 283},
+      xmastree: {"alt": "廣場聖誕樹", "by": "Anneke_B", "lic": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Trafalgar_Square_Christmas_tree9.jpg", "w": 300, "h": 400},
+      greenwich: {"alt": "Cutty Sark 帆船", "by": "Ermell", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Cutty_Sark_rigging_17RM0464.jpg", "w": 400, "h": 300},
+      borough: {"alt": "Borough Market", "by": "Steve Daniels", "lic": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Ironwork_in_Borough_Market_-_geograph.org.uk_-_4376494.jpg", "w": 400, "h": 266}
     };
 
     const TRIP_START = '2026-12-29';
@@ -1516,8 +1752,45 @@
           ${notes ? `<ul class="notes">${notes}</ul>` : ''}
           ${s.warn ? `<div class="warn">${esc(s.warn)}</div>` : ''}
           ${tags ? `<div class="tags">${tags}</div>` : ''}
+          ${memoHTML(s.info)}
+          ${thumbsHTML(s.more)}
         </div>
       </li>`;
+    }
+
+    /* 便條紙：實用資訊 */
+    function memoHTML(info) {
+      if (!info || !info.length) return '';
+      return `<dl class="memo">${info.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+    }
+
+    /* 小拍立得 */
+    function thumbsHTML(keys) {
+      const list = (keys || []).filter(k => PHOTOS[k]);
+      if (!list.length) return '';
+      return `<div class="thumbs">${list.map((k, i) => `
+        <a class="thumb" href="img/places/${k}.jpg" target="_blank" rel="noopener" style="--r:${i % 2 ? 2.5 : -2.5}deg">
+          <img src="img/places/${k}.jpg" alt="${esc(PHOTOS[k].alt)}" loading="lazy" decoding="async" width="${PHOTOS[k].w}" height="${PHOTOS[k].h}">
+          <span>${esc(PHOTOS[k].alt)}</span>
+        </a>`).join('')}</div>`;
+    }
+
+    function briefHTML(day) {
+      if (!day.brief && !day.memo) return '';
+      return `<div class="brief">
+        ${(day.brief || []).map(b => `<span class="chip">${esc(b)}</span>`).join('')}
+        ${day.memo ? `<p class="brief-memo">${esc(day.memo)}</p>` : ''}
+      </div>`;
+    }
+
+    function ideasHTML(ideas) {
+      return `<div class="ideas">${ideas.map((it, i) => {
+        const ph = PHOTOS[it.photo];
+        return `<div class="idea" style="--r:${[-1.5, 1.2, -0.8, 1.6, -1.2][i % 5]}deg">
+          ${ph ? `<img src="img/places/${it.photo}.jpg" alt="${esc(ph.alt)}" loading="lazy" decoding="async" width="${ph.w}" height="${ph.h}">` : `<div class="idea-ico">${icon('pin')}</div>`}
+          <div><h4>${esc(it.title)}</h4><p>${esc(it.text)}</p></div>
+        </div>`;
+      }).join('')}</div>`;
     }
 
     function routeHTML(stops) {
@@ -1554,7 +1827,8 @@
             <div class="hand">Free day · 自由安排</div>
             <p>行程還沒排，想去哪就去哪 ✎</p>
           </div>
-        </div>`;
+        </div>
+        ${day.ideas ? `<h3 class="sub-h">口袋名單 Ideas</h3>${ideasHTML(day.ideas)}` : ''}`;
 
       return `<section class="sheet day" id="${day.id}">
         <header class="dh">
@@ -1572,6 +1846,7 @@
           <div class="vr"></div>
           <div>${miniCal(b.getFullYear(), b.getMonth(), day.dates)}</div>
         </header>
+        ${briefHTML(day)}
         ${body}
         <div class="page-foot">
           <div class="script">${esc(day.quote || '')}</div>
@@ -1594,6 +1869,15 @@
 
     document.getElementById('days').innerHTML = DAYS.map(dayHTML).join('');
     renderTodos();
+
+    /* 封面拼貼照片（照片存在才顯示） */
+    document.getElementById('collage').innerHTML = [
+      ['bigben', 'Big Ben', -6, '0px'], ['towerbridge', 'Tower Bridge', 3, '-10px'], ['redbus', 'Red Bus', -2, '6px'],
+      ['phonebox', 'Phone Box', 5, '-6px'], ['londoneye', 'London Eye', -4, '4px']
+    ].filter(([k]) => PHOTOS[k]).map(([k, cap, r, y]) =>
+      `<figure class="pola" style="--r:${r}deg;--y:${y}"><span class="tape"></span>
+        <img src="img/places/${k}.jpg" alt="${esc(PHOTOS[k].alt)}" decoding="async" width="${PHOTOS[k].w}" height="${PHOTOS[k].h}">
+        <span>${cap}</span></figure>`).join('');
 
     document.getElementById('credits').innerHTML = Object.values(PHOTOS).map(p =>
       `<li>${esc(p.alt)}：<a href="${p.url}" target="_blank" rel="noopener">${esc(p.by || 'Wikimedia Commons')}</a>（${esc(p.lic)}）</li>`).join('');

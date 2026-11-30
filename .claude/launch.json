@@ -2,7 +2,7 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "busan-2026",
+      "name": "london-2026",
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "3456"],
       "port": 3456

@@ -4,1262 +4,1116 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2026 釜山旅遊 🇰🇷</title>
+  <title>London Memo Diary</title>
+  <meta name="description" content="2026 英國倫敦自由行 · 12/29 – 1/9">
   <link rel="icon" type="image/png" href="favicon.png">
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Pacifico&display=swap"
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Permanent+Marker&family=Gochi+Hand&family=Caveat:wght@600;700&family=LXGW+WenKai+TC:wght@400;700&display=swap"
     rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    /* ==========================================================
+       色票 & 字型（要改顏色從這裡改）
+       ========================================================== */
+    :root {
+      --ink: #2c4791;          /* 主色：深海軍藍 */
+      --ink-2: #6f86c9;        /* 次色：長春花藍 */
+      --ink-3: #aebbe3;
+      --trail: #5d76bf;        /* 虛線路徑 */
+      --soft: #eef2fb;
+      --grid: #dfe6f4;
+      --paper: #fbfcff;
+      --desk: #e8edf7;
+      --tape: #fcd664;
+      --tape-ink: #df861c;
+      --note: #ecbd52;         /* 黃色手寫字 */
+      --red: #d23a33;
+      --green: #1f8a4c;
+
+      --f-big: 'Oswald', 'LXGW WenKai TC', sans-serif;
+      --f-marker: 'Permanent Marker', 'LXGW WenKai TC', cursive;
+      --f-hand: 'Gochi Hand', 'LXGW WenKai TC', cursive;
+      --f-script: 'Caveat', 'LXGW WenKai TC', cursive;
+      --f-body: 'LXGW WenKai TC', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
     }
 
-    :root {
-      --orange: #FF6835;
-      --orange-l: #FFE8DC;
-      --teal: #0ABDE3;
-      --teal-l: #DCF6FF;
-      --yellow: #FFD93D;
-      --yellow-l: #FFF9DB;
-      --green: #6BCB77;
-      --green-l: #E8FBEC;
-      --pink: #FF6B9D;
-      --pink-l: #FFE4EE;
-      --purple: #A855F7;
-      --purple-l: #F3E8FF;
-      --cream: #FFF8F0;
-      --dark: #2D1B0E;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 
     body {
-      font-family: 'Nunito', system-ui, sans-serif;
-      background: var(--cream);
-      color: var(--dark);
-      line-height: 1.5;
+      font-family: var(--f-body);
+      color: var(--ink);
+      background: var(--desk);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* ─ HERO ─ */
-    .hero {
-      background:
-        linear-gradient(155deg, rgba(255, 240, 200, 0.86) 0%, rgba(255, 228, 200, 0.82) 35%, rgba(255, 221, 216, 0.82) 65%, rgba(212, 241, 255, 0.9) 100%),
-        url('https://plus.unsplash.com/premium_photo-1661914310117-9875b2229719?w=1400&q=80&auto=format&fit=crop') center/cover no-repeat;
-      padding: 2.5rem 1.5rem 2rem;
-      text-align: center;
+    a { color: inherit; }
+
+    /* ── 方格紙頁面 ── */
+    .sheet {
+      max-width: 860px;
+      margin: 0 auto 28px;
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 26px 26px;
+      background-position: -1px -1px;
+      box-shadow: 0 1px 0 #fff inset, 0 10px 30px rgba(44, 71, 145, .10), 0 2px 6px rgba(44, 71, 145, .06);
+      padding: 34px 40px 40px;
       position: relative;
       overflow: hidden;
     }
 
-    .hero-dots {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      margin-bottom: 1rem;
-    }
-
-    .hero-dots span {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--orange);
-      opacity: 0.4;
-    }
-
-    .hero-eyebrow {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--orange);
-      font-style: italic;
-      letter-spacing: 1px;
-      margin-bottom: 0.2rem;
-    }
-
-    .hero h1 {
-      font-family: 'Pacifico', cursive;
-      font-size: 5rem;
-      color: var(--orange);
-      text-shadow: 4px 4px 0 rgba(255, 104, 53, 0.12);
+    .big {
+      font-family: var(--f-big);
+      font-weight: 700;
+      letter-spacing: .5px;
       line-height: 1;
-      margin-bottom: 0.4rem;
+      text-transform: uppercase;
     }
 
-    .hero-sub {
-      font-size: 1rem;
-      color: #7A5540;
-      font-weight: 800;
-      margin-bottom: 1.75rem;
+    .marker {
+      font-family: var(--f-marker);
+      color: #3a3f4f;
+      line-height: 1.1;
     }
 
-    /* polaroid collage */
-    .collage {
-      display: flex;
-      justify-content: center;
-      align-items: flex-end;
-      gap: 0.9rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.75rem;
+    .hand { font-family: var(--f-hand); }
+    .blue { color: var(--ink-2); }
+
+    .script {
+      font-family: var(--f-script);
+      color: var(--note);
+      font-weight: 700;
+      line-height: 1;
     }
 
-    .polaroid {
-      background: #fff;
-      padding: 8px 8px 28px;
-      box-shadow: 3px 4px 14px rgba(0, 0, 0, 0.15);
+    /* 黃色紙膠帶 */
+    .tape {
+      display: inline-block;
+      background: var(--tape);
+      color: var(--tape-ink);
+      font-family: var(--f-marker);
+      font-size: .82rem;
+      letter-spacing: .5px;
+      padding: 3px 12px 2px;
+      transform: rotate(-3deg);
+      clip-path: polygon(0 8%, 4% 0, 9% 9%, 14% 0, 20% 7%, 26% 0, 33% 8%, 40% 0, 47% 9%, 54% 0, 61% 8%, 68% 0, 75% 9%, 82% 0, 89% 8%, 95% 0, 100% 7%, 100% 92%, 96% 100%, 90% 92%, 84% 100%, 77% 91%, 70% 100%, 63% 92%, 56% 100%, 49% 91%, 42% 100%, 35% 92%, 28% 100%, 21% 91%, 14% 100%, 8% 92%, 3% 100%, 0 93%);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================
+       封面
+       ========================================================== */
+    .cover { margin-top: 28px; }
+
+    .cover-grid {
+      display: grid;
+      grid-template-columns: auto 2px 1fr 2px auto;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .vr { align-self: stretch; background: var(--ink-3); width: 2px; }
+
+    .c-brand .big { font-size: 3rem; }
+    .c-brand .marker { font-size: 1.45rem; margin: 2px 0 4px; }
+    .c-brand .hand { font-size: 1.05rem; white-space: nowrap; }
+
+    .c-mid { text-align: center; }
+    .c-mid .big { font-size: 2.8rem; }
+    .c-mid .mid { font-family: var(--f-body); font-weight: 700; font-size: 1.25rem; white-space: nowrap; color: #4b5060; margin-top: 4px; }
+    .c-mid .hand { font-size: 1.05rem; margin-top: 2px; white-space: nowrap; }
+
+    .c-cals { display: flex; gap: 14px; }
+
+    .cover-rule { border: 0; border-top: 2px solid var(--ink-3); margin: 22px 0 18px; }
+
+    .cover-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .cover-quote { font-size: 1.7rem; transform: rotate(-4deg); text-transform: uppercase; letter-spacing: 1px; max-width: 320px; }
+
+    .cover-doodles { display: flex; align-items: flex-end; gap: 6px; color: var(--ink); }
+    .cover-doodles svg { width: 74px; height: 74px; }
+    .cover-doodles svg:nth-child(2) { width: 90px; height: 90px; transform: rotate(4deg); }
+    .cover-doodles svg:nth-child(3) { width: 96px; height: 96px; }
+
+    .countdown {
       display: inline-flex;
-      flex-direction: column;
       align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      padding: 6px 14px;
+      border: 2.5px solid var(--ink);
+      background: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      transform: rotate(-1.5deg);
+      box-shadow: 3px 3px 0 rgba(44, 71, 145, .15);
     }
 
-    .polaroid-r1 {
-      transform: rotate(-5deg);
+    .countdown b { font-family: var(--f-big); font-size: 1.5rem; }
+
+    /* 行程總覽小卡 */
+    .overview-title { margin: 28px 0 12px; display: flex; align-items: center; gap: 12px; }
+    .overview-title .big { font-size: 1.5rem; }
+
+    .overview {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
     }
 
-    .polaroid-r2 {
-      transform: rotate(3deg) translateY(-12px);
-    }
-
-    .polaroid-r3 {
-      transform: rotate(-2deg);
-    }
-
-    .polaroid-r4 {
-      transform: rotate(4deg) translateY(-6px);
-    }
-
-    .pola-art {
-      width: 110px;
-      height: 80px;
-      display: flex;
+    .ov {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 8px;
       align-items: center;
-      justify-content: center;
-      font-size: 2.8rem;
-      overflow: hidden;
-      position: relative;
+      background: #fff;
+      border: 2px solid var(--ink);
+      padding: 8px 10px 8px 8px;
+      text-decoration: none;
+      transition: transform .15s, box-shadow .15s;
+      box-shadow: 2px 3px 0 rgba(44, 71, 145, .12);
     }
 
-    .pola-art img {
+    .ov:hover { transform: translateY(-2px) rotate(-.6deg); box-shadow: 4px 6px 0 rgba(44, 71, 145, .16); }
+    .ov svg { width: 44px; height: 44px; color: var(--ink); }
+    .ov .n { font-family: var(--f-big); font-size: .78rem; color: var(--ink-2); letter-spacing: .5px; }
+    .ov .t { font-size: .88rem; font-weight: 700; line-height: 1.3; }
+
+    /* ==========================================================
+       迷你月曆
+       ========================================================== */
+    .cal { font-family: var(--f-big); font-weight: 500; color: #3d4253; }
+    .cal-name { font-size: .78rem; letter-spacing: 1.5px; text-align: center; color: var(--ink-2); margin-bottom: 2px; }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 21px);
+      text-align: center;
+      font-size: .78rem;
+      line-height: 20px;
+    }
+
+    .cal-grid .h { font-size: .7rem; color: #6b7080; }
+    .cal-grid span, .cal-grid a { position: relative; text-decoration: none; color: inherit; }
+    .cal-grid .trip { color: var(--ink); font-weight: 700; }
+    .cal-grid a.trip:hover { color: var(--tape-ink); }
+    .cal-grid .trip::after {
+      content: '';
       position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+      left: 4px; right: 4px; bottom: 1px;
+      height: 2px;
+      background: var(--tape);
     }
 
-    .pola-art span {
-      position: relative;
-      z-index: 1;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    .cal-grid .on::before {
+      content: '';
+      position: absolute;
+      inset: -2px -1px;
+      border: 2px solid var(--ink-2);
+      border-radius: 50%;
+      transform: rotate(-12deg);
     }
 
-    .pa-teal {
-      background: #0ABDE3;
-    }
+    .cal-grid .on::after { display: none; }
 
-    .pa-orange {
-      background: #FF6835;
-    }
-
-    .pa-pink {
-      background: #FF6B9D;
-    }
-
-    .pa-green {
-      background: #0ABDE3;
-    }
-
-    .pola-cap {
-      font-size: 0.7rem;
-      font-weight: 900;
-      color: #999;
-      margin-top: 6px;
-    }
-
-    /* info badges */
-    .badges {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-    }
-
-    .badge {
-      background: #fff;
-      border-radius: 50px;
-      padding: 0.45rem 1.1rem;
-      font-size: 0.85rem;
-      font-weight: 900;
-      box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.1);
-      color: var(--dark);
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    /* ─ NAV ─ */
+    /* ==========================================================
+       日期導覽列
+       ========================================================== */
     .day-nav {
-      background: #fff;
-      border-bottom: 2px solid #f0e8e0;
       position: sticky;
       top: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: center;
+      z-index: 50;
+      background: rgba(232, 237, 247, .92);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-bottom: 2px solid var(--ink-3);
+      margin-bottom: 28px;
     }
 
     .day-nav ul {
+      list-style: none;
       display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 8px 12px;
       overflow-x: auto;
       scrollbar-width: none;
-      list-style: none;
-      padding: 0 0.75rem;
     }
 
-    .day-nav ul::-webkit-scrollbar {
-      display: none;
-    }
+    .day-nav ul::-webkit-scrollbar { display: none; }
 
     .day-nav a {
       display: block;
-      padding: 0.8rem 0.9rem;
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: #aaa;
       text-decoration: none;
       white-space: nowrap;
-      border-bottom: 3px solid transparent;
-    }
-
-    .n1 a:hover {
-      color: var(--teal);
-      border-color: var(--teal);
-    }
-
-    .n2 a:hover {
-      color: var(--orange);
-      border-color: var(--orange);
-    }
-
-    .n3 a:hover {
-      color: var(--purple);
-      border-color: var(--purple);
-    }
-
-    .n4 a:hover {
-      color: #0077B6;
-      border-color: #0077B6;
-    }
-
-    .n5 a:hover {
-      color: var(--pink);
-      border-color: var(--pink);
-    }
-
-    .n6 a:hover {
-      color: #6B7280;
-      border-color: #6B7280;
-    }
-
-    /* ─ LAYOUT ─ */
-    .wrap {
-      max-width: 880px;
-      margin: 0 auto;
-      padding: 0 1.25rem;
-    }
-
-    .sec {
-      margin: 2.5rem 0;
-    }
-
-    .sec-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: var(--orange);
-      color: #fff;
-      font-size: 0.82rem;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      padding: 0.3rem 1rem;
-      border-radius: 4px 4px 0 0;
-    }
-
-    .sec-body {
-      background: #fff;
-      border-radius: 0 16px 16px 16px;
-      padding: 1.5rem;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
-      border: 1.5px solid rgba(0, 0, 0, 0.06);
-    }
-
-    /* ─ ACCOMMODATION ─ */
-    .accom {
-      display: grid;
-      grid-template-columns: 180px 1fr;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1.5px solid #f0e8e0;
-    }
-
-    .accom-art {
-      background: url('https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTA4NTM3NzMzMTU5NzQ5MDc3MA%3D%3D/original/fcfc0537-bc06-4722-8ffa-3d454142e466.jpeg?im_w=480&im_q=medq') center/cover no-repeat;
-    }
-
-    .accom-info {
-      padding: 1.1rem 1.25rem;
-    }
-
-    .accom-info h3 {
-      font-size: 1rem;
-      font-weight: 900;
-      margin-bottom: 0.7rem;
-    }
-
-    .accom-info h3 small {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #aaa;
-      margin-top: 2px;
-    }
-
-    .accom-rows {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.5rem 1rem;
-    }
-
-    .acr {
-      font-size: 0.82rem;
-    }
-
-    .acr .lbl {
-      color: #bbb;
-      font-weight: 800;
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-    }
-
-    .acr .val {
-      font-weight: 900;
-    }
-
-    .accom-tip {
-      margin-top: 0.8rem;
-      padding: 0.55rem 0.8rem;
-      background: var(--yellow-l);
-      border-left: 3px solid var(--yellow);
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #6B4800;
-    }
-
-    /* ─ DIVIDER ─ */
-    .div {
+      padding: 4px 11px 3px;
+      border: 2px solid transparent;
+      font-family: var(--f-big);
+      font-weight: 500;
+      font-size: .86rem;
+      color: var(--ink-2);
+      letter-spacing: .3px;
+      line-height: 1.15;
       text-align: center;
-      margin: 2rem 0;
-      color: var(--orange);
-      font-size: 0.75rem;
-      letter-spacing: 8px;
-      opacity: 0.5;
     }
 
-    /* ─ DAY CARDS ─ */
-    .day-card {
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 6px 28px rgba(0, 0, 0, 0.09);
-      margin-bottom: 1.5rem;
-      border: 1.5px solid rgba(0, 0, 0, 0.05);
-    }
+    .day-nav a small { display: block; font-family: var(--f-hand); font-size: .78rem; letter-spacing: 0; }
+    .day-nav a:hover { color: var(--ink); }
+    .day-nav a.active { background: #fff; color: var(--ink); border-color: var(--ink); box-shadow: 2px 2px 0 rgba(44, 71, 145, .15); }
 
-    .day-header {
-      padding: 1.1rem 1.5rem;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      color: #fff;
-      position: relative;
-      overflow: hidden;
-    }
+    /* ==========================================================
+       區塊標題
+       ========================================================== */
+    .sec-title { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .sec-title .big { font-size: 2.2rem; }
+    .sec-title .hand { font-size: 1.15rem; }
 
-    .day-header::after {
-      content: attr(data-e);
-      position: absolute;
-      right: 1.5rem;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 4rem;
-      opacity: 0.13;
-      pointer-events: none;
-    }
-
-    .d1h {
-      background: linear-gradient(135deg, #00B4D8, #0096C7);
-    }
-
-    .d2h {
-      background: linear-gradient(135deg, #FF6835, #FF9F43);
-    }
-
-    .d3h {
-      background: linear-gradient(135deg, #A855F7, #C084FC);
-    }
-
-    .d4h {
-      background: linear-gradient(135deg, #0077B6, #0099CC);
-    }
-
-    .d5h {
-      background: linear-gradient(135deg, #FF6B9D, #FF8DC2);
-    }
-
-    .d6h {
-      background: linear-gradient(135deg, #6B7280, #9CA3AF);
-    }
-
-    .day-badge {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.2);
-      border: 2px solid rgba(255, 255, 255, 0.45);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      line-height: 1;
-    }
-
-    .day-badge .d {
-      font-size: 0.55rem;
-      font-weight: 900;
+    .sub-h {
+      font-family: var(--f-hand);
+      font-size: 1.35rem;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      opacity: 0.85;
-    }
-
-    .day-badge .n {
-      font-size: 1.5rem;
-      font-weight: 900;
-    }
-
-    .day-head-text h2 {
-      font-size: 1.05rem;
-      font-weight: 900;
-    }
-
-    .day-date {
-      display: inline-block;
-      margin-top: 0.25rem;
-      background: rgba(255, 255, 255, 0.22);
-      border-radius: 20px;
-      padding: 0.15rem 0.7rem;
-      font-size: 0.75rem;
-      font-weight: 800;
-    }
-
-    .day-banner {
-      height: 170px;
+      margin: 26px 0 10px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 3rem;
-      gap: 1.5rem;
-      background-size: cover;
-      background-position: center;
-      position: relative;
-      overflow: hidden;
+      gap: 10px;
     }
 
-    .day-banner::before {
+    .sub-h::after { content: ''; flex: 1; border-top: 2px dashed var(--ink-3); }
+
+    /* ── 機票 ── */
+    .passes { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+    .pass {
+      background: #fff;
+      border: 3px solid var(--ink);
+      padding: 14px 16px 12px;
+      position: relative;
+      box-shadow: 4px 5px 0 rgba(44, 71, 145, .12);
+    }
+
+    .pass:nth-child(1) { transform: rotate(-.6deg); }
+    .pass:nth-child(2) { transform: rotate(.6deg); }
+
+    .pass-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .pass-head .d { font-weight: 700; font-size: .95rem; }
+
+    .leg { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; padding: 6px 0; }
+    .pt { text-align: center; min-width: 62px; }
+    .pt .code { font-family: var(--f-big); font-size: 1.7rem; line-height: 1; }
+    .pt .tm { font-family: var(--f-big); font-weight: 500; font-size: 1.05rem; margin-top: 2px; }
+    .pt .ap { font-size: .72rem; color: #6b7080; line-height: 1.25; }
+
+    .fly { text-align: center; font-size: .75rem; color: var(--ink-2); }
+    .fly .fno { font-family: var(--f-big); font-weight: 500; color: var(--ink); font-size: .9rem; letter-spacing: .5px; }
+    .fly .line { position: relative; height: 18px; margin: 2px 0; }
+    .fly .line::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed var(--ink-3); }
+    .fly .line svg { position: relative; width: 22px; height: 18px; color: var(--ink); background: #fff; padding: 0 2px; }
+
+    .layover {
+      font-size: .8rem;
+      text-align: center;
+      background: var(--soft);
+      border-radius: 4px;
+      padding: 3px 8px;
+      color: #4b5060;
+      font-weight: 700;
+    }
+
+    .pass-foot { margin-top: 8px; padding-top: 8px; border-top: 2px dotted var(--ink-3); font-size: .78rem; color: #6b7080; }
+
+    /* ── 住宿 ── */
+    .stay {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .stay h3 { font-family: var(--f-hand); font-size: 1.45rem; line-height: 1.2; text-transform: uppercase; }
+    .stay h3 a { text-decoration: none; border-bottom: 2px solid var(--tape); }
+    .stay h3 a:hover { color: var(--tape-ink); }
+
+    .kv { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 8px 0; }
+    .kv div { font-size: .9rem; }
+    .kv b { font-family: var(--f-big); font-weight: 500; font-size: 1.15rem; margin-left: 4px; }
+    .muted { color: #6b7080; font-size: .88rem; }
+
+    .memo-tip {
+      display: inline-block;
+      margin-top: 6px;
+      background: #fff8dc;
+      border-left: 4px solid var(--tape);
+      padding: 4px 10px;
+      font-size: .88rem;
+      color: #7a5a14;
+    }
+
+    /* ── 待辦 ── */
+    .info-row { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; align-items: start; }
+
+    .todo {
+      background: #fff;
+      border: 3px solid var(--ink);
+      padding: 18px 18px 12px;
+      position: relative;
+      transform: rotate(-.5deg);
+      box-shadow: 4px 5px 0 rgba(44, 71, 145, .12);
+      background-image: repeating-linear-gradient(to bottom, transparent 0 33px, #e6ebf6 33px 34px);
+      background-position: 0 14px;
+    }
+
+    .todo > .tape { position: absolute; top: -12px; left: 18px; }
+    .todo ul { list-style: none; }
+    .todo li { min-height: 34px; display: flex; align-items: flex-start; }
+    .todo label { display: flex; gap: 10px; cursor: pointer; padding: 6px 0 4px; font-size: .95rem; line-height: 1.4; width: 100%; }
+
+    .todo input {
+      appearance: none;
+      -webkit-appearance: none;
+      flex: 0 0 auto;
+      width: 20px;
+      height: 20px;
+      border: 2.5px solid var(--ink);
+      background: #fff;
+      margin-top: 1px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .todo input:checked::after {
       content: '';
       position: absolute;
-      inset: 0;
+      left: 4px; top: -4px;
+      width: 7px; height: 14px;
+      border: solid var(--red);
+      border-width: 0 3px 3px 0;
+      transform: rotate(40deg);
     }
 
-    .d1b {
-      background-image: url('https://images.unsplash.com/photo-1701172189149-450eecf09863?w=900&q=80&auto=format&fit=crop');
-    }
+    .todo input:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+    .todo input:checked + span { color: #8a90a2; text-decoration: line-through; text-decoration-color: var(--ink-3); text-decoration-thickness: 2px; }
+    .todo .lnk { font-size: .78rem; margin-left: 4px; color: var(--ink-2); }
+    .todo-count { font-family: var(--f-hand); font-size: 1rem; color: var(--ink-2); text-align: right; margin-top: 2px; }
 
-    .d1b::before {
-      background: rgba(220, 246, 255, 0.55);
-    }
+    .links { display: flex; flex-direction: column; gap: 12px; }
 
-    .d2b {
-      background-image: url('https://images.unsplash.com/photo-1672842408576-5076d505d8c1?w=900&q=80&auto=format&fit=crop');
-    }
-
-    .d2b::before {
-      background: rgba(255, 232, 220, 0.52);
-    }
-
-    .d3b {
-      background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Colorful_houses_in_Gamcheon_Culture_Village_at_sunset_in_Busan_South_Korea.jpg/1280px-Colorful_houses_in_Gamcheon_Culture_Village_at_sunset_in_Busan_South_Korea.jpg');
-    }
-
-    .d3b::before {
-      background: rgba(243, 232, 255, 0.45);
-    }
-
-    .d4b {
-      background-image: url('https://plus.unsplash.com/premium_photo-1661885506276-e5196a134c77?w=900&q=80&auto=format&fit=crop');
-    }
-
-    .d4b::before {
-      background: rgba(224, 244, 255, 0.5);
-    }
-
-    .d5b {
-      background-image: url('https://images.unsplash.com/photo-1748838316813-ca91d01294d8?w=900&q=80&auto=format&fit=crop');
-    }
-
-    .d5b::before {
-      background: rgba(255, 228, 238, 0.5);
-    }
-
-    .d6b {
-      background-image: url('https://images.unsplash.com/photo-1738471661544-796deafa2b85?w=900&q=80&auto=format&fit=crop');
-    }
-
-    .d6b::before {
-      background: rgba(243, 244, 246, 0.52);
-    }
-
-    .day-banner span {
-      position: relative;
-      z-index: 1;
-      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
-    }
-
-    .day-body {
-      background: #fff;
-      padding: 1.1rem 1.5rem 1.4rem;
-    }
-
-    /* Schedule table */
-    .sched {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    .sched tr {
-      border-bottom: 1px dashed #f5ece5;
-    }
-
-    .sched tr:last-child {
-      border-bottom: none;
-    }
-
-    .sched td {
-      padding: 0.55rem 0.4rem;
-      vertical-align: top;
-      font-size: 0.88rem;
-    }
-
-    .sched .t {
-      font-weight: 900;
-      font-size: 0.78rem;
-      white-space: nowrap;
-      width: 52px;
-      padding-right: 0.75rem;
-    }
-
-    .sched .i {
-      width: 24px;
-      text-align: center;
-      font-size: 1rem;
-    }
-
-    .sched .a {
-      font-weight: 800;
-    }
-
-    .sched .sub {
-      display: block;
-      font-size: 0.76rem;
-      color: #999;
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    .d1 .sched .t {
-      color: #0096C7;
-    }
-
-    .d2 .sched .t {
-      color: var(--orange);
-    }
-
-    .d3 .sched .t {
-      color: var(--purple);
-    }
-
-    .d4 .sched .t {
-      color: #0077B6;
-    }
-
-    .d5 .sched .t {
-      color: var(--pink);
-    }
-
-    .d6 .sched .t {
-      color: #6B7280;
-    }
-
-    /* restaurant callout */
-    .rest {
-      margin-top: 1rem;
-      border-radius: 12px;
-      padding: 0.85rem 1.1rem;
+    .btn {
       display: flex;
       align-items: center;
-      gap: 0.8rem;
-      font-size: 0.85rem;
+      gap: 12px;
+      background: #fff;
+      border: 2.5px solid var(--ink);
+      padding: 10px 14px;
+      text-decoration: none;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: var(--f-body);
+      font-size: .95rem;
+      color: var(--ink);
+      width: 100%;
+      text-align: left;
+      box-shadow: 3px 3px 0 rgba(44, 71, 145, .14);
+      transition: transform .15s, box-shadow .15s;
     }
 
-    .d1 .rest {
-      background: var(--teal-l);
-      border: 1.5px solid #a5def4;
+    .btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 rgba(44, 71, 145, .18); }
+    .btn svg { width: 34px; height: 34px; flex: 0 0 auto; }
+    .btn small { display: block; font-weight: 400; color: #6b7080; font-size: .78rem; }
+    .btn .arr { margin-left: auto; font-family: var(--f-hand); font-size: 1.3rem; }
+
+    details.map summary { list-style: none; }
+    details.map summary::-webkit-details-marker { display: none; }
+    details.map[open] .arr { transform: rotate(90deg); }
+    details.map .map-img { margin-top: 10px; border: 3px solid var(--ink); background: #fff; padding: 6px; }
+    details.map img { width: 100%; display: block; }
+    details.map .map-img a { font-size: .8rem; display: inline-block; margin-top: 6px; }
+
+    /* ==========================================================
+       每日頁面
+       ========================================================== */
+    .dh {
+      display: grid;
+      grid-template-columns: auto 2px 1fr 2px auto;
+      gap: 20px;
+      align-items: center;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--ink-3);
+      margin-bottom: 26px;
     }
 
-    .d2 .rest {
-      background: var(--orange-l);
-      border: 1.5px solid #ffd0bb;
+    .dh-left .big { font-size: 2.6rem; }
+    .dh-left .marker { font-size: 1.15rem; margin-top: 2px; }
+    .dh-left .hand { font-size: .95rem; }
+
+    .dh-mid { text-align: center; }
+    .dh-mid .big { font-size: 2.35rem; }
+    .dh-mid .mo { font-family: var(--f-big); font-weight: 500; font-size: 1.3rem; color: #4b5060; margin-top: 2px; letter-spacing: .5px; }
+    .dh-mid .ttl { font-family: var(--f-body); font-weight: 700; font-size: 1.15rem; color: var(--ink-2); margin-top: 4px; line-height: 1.35; }
+
+    /* ── 路線：照片框 + 虛線 ── */
+    .route { list-style: none; --fw: 150px; position: relative; }
+
+    .stop {
+      display: grid;
+      grid-template-columns: var(--fw) 1fr;
+      column-gap: 24px;
     }
 
-    .d3 .rest {
-      background: var(--purple-l);
-      border: 1.5px solid #d8b4fe;
+    .stop.r { grid-template-columns: 1fr var(--fw); }
+    .stop.r .fcol { grid-column: 2; grid-row: 1; }
+    .stop.r .txt { grid-column: 1; grid-row: 1; text-align: right; }
+    .stop.r .tags { justify-content: flex-end; }
+
+    .fcol { display: flex; flex-direction: column; align-items: center; }
+
+    .fcol::after {
+      content: '';
+      flex: 1;
+      width: 2.5px;
+      min-height: 8px;
+      margin-top: 6px;
+      background: repeating-linear-gradient(to bottom, var(--trail) 0 7px, transparent 7px 13px);
     }
 
-    .d4 .rest {
-      background: #e0f4ff;
-      border: 1.5px solid #93c5fd;
+    .stop.last .fcol::after { display: none; }
+
+    .frame {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      min-height: 0;
+      flex: 0 0 auto;
+      background: #fff;
+      border: 4px solid var(--ink);
+      padding: 6px;
+      transform: rotate(var(--rot, -2deg));
+      box-shadow: 4px 5px 0 rgba(44, 71, 145, .13);
+      position: relative;
     }
 
-    .d5 .rest {
-      background: var(--pink-l);
-      border: 1.5px solid #fca5a5;
+    .frame .in {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      background-color: var(--soft);
+      background-image:
+        linear-gradient(rgba(111, 134, 201, .12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(111, 134, 201, .12) 1px, transparent 1px);
+      background-size: 12px 12px;
     }
 
-    .rest .ico {
-      font-size: 1.75rem;
-      flex-shrink: 0;
+    .frame .in { min-height: 0; overflow: hidden; }
+    .frame .in svg { display: block; width: 80%; height: 80%; color: var(--ink); }
+    .frame .tape { position: absolute; top: -12px; left: 50%; transform: translateX(-50%) rotate(-4deg); font-size: .72rem; }
+
+    .txt { padding: 4px 0 18px; min-width: 0; }
+
+    .when { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .stop.r .when { justify-content: flex-end; }
+    .time { font-family: var(--f-big); font-size: 1.55rem; line-height: 1.1; }
+    .time.tbd { color: var(--red); }
+
+    .dtag {
+      font-family: var(--f-hand);
+      font-size: .9rem;
+      background: var(--ink);
+      color: #fff;
+      padding: 0 7px;
+      border-radius: 3px;
     }
 
-    .rest .rn {
-      font-weight: 900;
-      font-size: 0.9rem;
-      margin-bottom: 1px;
+    .txt h3 {
+      font-family: var(--f-hand);
+      font-weight: 400;
+      font-size: 1.45rem;
+      line-height: 1.25;
+      text-transform: uppercase;
+      margin-top: 2px;
+      overflow-wrap: anywhere;
     }
 
-    .rest .rd {
-      font-size: 0.77rem;
-      color: #888;
+    .txt .notes { list-style: none; margin-top: 4px; color: var(--ink-2); font-size: .95rem; }
+    .txt .notes li { line-height: 1.5; }
+    .txt .notes li::before { content: '— '; color: var(--ink-3); }
+
+    .warn {
+      display: inline-block;
+      margin-top: 6px;
+      color: var(--red);
+      font-weight: 700;
+      font-size: .95rem;
+      border-bottom: 2px solid rgba(210, 58, 51, .35);
     }
 
-    /* tags */
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-      margin-top: 0.45rem;
-    }
+    .warn::before { content: '! '; font-family: var(--f-marker); }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 
     .tag {
-      padding: 0.18rem 0.65rem;
-      border-radius: 20px;
-      font-size: 0.74rem;
-      font-weight: 900;
-      border: 1.5px solid;
+      font-size: .78rem;
+      font-weight: 700;
+      padding: 1px 9px;
+      border: 2px solid currentColor;
+      border-radius: 999px;
+      background: #fff;
+      line-height: 1.5;
     }
 
-    .to {
-      background: #fff4f0;
-      color: #c94b20;
-      border-color: #ffd0bb;
+    .tag.ok { color: var(--green); }
+    .tag.no { color: var(--red); }
+    .tag.opt { color: #a36a00; background: #fff8dc; border-color: var(--tape); }
+
+    /* 交通連接段 */
+    .move { position: relative; height: 66px; }
+    .move.has-ticket { height: 104px; }
+
+    .move .trail {
+      position: absolute;
+      left: calc(var(--fw) / 2);
+      width: calc(100% - var(--fw));
+      top: -2px;
+      height: calc(100% + 4px);
+      overflow: visible;
     }
 
-    .tt {
-      background: #e0f9ff;
-      color: #0077a0;
-      border-color: #a5def4;
+    .trail path {
+      fill: none;
+      stroke: var(--trail);
+      stroke-width: 2.5;
+      stroke-dasharray: 7 6;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
     }
 
-    .tp {
-      background: #f5eeff;
-      color: #7c3aed;
-      border-color: #d8b4fe;
+    .ticket {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) rotate(var(--rot, -1deg));
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 2.5px solid var(--ink);
+      padding: 7px 14px 6px 10px;
+      box-shadow: 3px 3px 0 rgba(44, 71, 145, .14);
+      max-width: calc(100% - 16px);
+      width: max-content;
     }
 
-    .tb {
-      background: #e0f0ff;
-      color: #1e4d8c;
-      border-color: #93c5fd;
+    .ticket > .tape { position: absolute; top: -13px; right: -10px; font-size: .7rem; }
+    .ticket .micon { width: 34px; height: 26px; flex: 0 0 auto; color: var(--ink); }
+    .ticket b { display: block; font-family: var(--f-hand); font-weight: 400; font-size: 1.05rem; line-height: 1.2; text-transform: uppercase; }
+    .ticket small { display: block; font-size: .8rem; color: var(--ink-2); line-height: 1.3; }
+
+    /* 空白日 */
+    .freeday {
+      display: grid;
+      grid-template-columns: var(--fw, 150px) 1fr;
+      gap: 24px;
+      align-items: start;
     }
 
-    .tk {
-      background: #fff0f6;
-      color: #9d1753;
-      border-color: #fca5a5;
+    .lines {
+      background: #fff;
+      border: 3px solid var(--ink);
+      padding: 14px 18px;
+      min-height: 190px;
+      background-image: repeating-linear-gradient(to bottom, transparent 0 31px, #e6ebf6 31px 32px);
+      background-position: 0 44px;
+      transform: rotate(.6deg);
+      box-shadow: 4px 5px 0 rgba(44, 71, 145, .12);
     }
 
-    .ty {
-      background: #fffbdb;
-      color: #855c00;
-      border-color: #fde68a;
+    .lines .hand { font-size: 1.5rem; text-transform: uppercase; }
+    .lines p { color: var(--ink-2); line-height: 32px; }
+
+    /* 頁尾裝飾 */
+    .page-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 10px;
+      gap: 16px;
     }
 
-    .tg {
-      background: #e8fbec;
-      color: #1a5e33;
-      border-color: #b7e4c7;
-    }
+    .page-foot .script { font-size: 1.45rem; text-transform: uppercase; letter-spacing: 1px; transform: rotate(-3deg); max-width: 300px; }
+    .page-foot svg { width: 70px; height: 70px; color: var(--ink); transform: rotate(6deg); flex: 0 0 auto; }
 
     footer {
-      background: linear-gradient(135deg, #2D1B0E, #3D2B1F);
-      color: rgba(255, 255, 255, 0.65);
       text-align: center;
-      padding: 2rem;
-      font-size: 0.85rem;
-      font-weight: 700;
+      padding: 10px 16px 60px;
+      color: var(--ink-2);
     }
 
-    footer strong {
-      color: #fff;
+    footer .marker { font-size: 1.3rem; color: var(--ink); }
+    footer .hand { font-size: 1rem; }
+
+    /* ==========================================================
+       手機版
+       ========================================================== */
+    @media (max-width: 860px) {
+      .cover-grid { grid-template-columns: 1fr 1fr; gap: 16px 12px; }
+      .cover-grid .vr { display: none; }
+      .c-brand { text-align: left; }
+      .c-mid { text-align: right; }
+      .c-cals { grid-column: 1 / -1; justify-content: center; padding-top: 14px; border-top: 2px dashed var(--ink-3); }
     }
 
-    @media (max-width: 580px) {
-      .hero h1 {
-        font-size: 3.8rem;
-      }
+    @media (max-width: 680px) {
+      .sheet { padding: 24px 16px 28px; margin-bottom: 18px; }
+      .cover { margin-top: 0; }
 
-      .accom {
-        grid-template-columns: 1fr;
-      }
+      .c-brand .big, .c-mid .big { font-size: 2.2rem; }
+      .c-brand .marker { font-size: 1.15rem; }
+      .c-brand .hand, .c-mid .hand { font-size: .95rem; }
+      .c-mid .mid { font-size: 1.05rem; }
 
-      .accom-art {
-        height: 90px;
-      }
+      .cover-row { grid-template-columns: 1fr; }
+      .cover-quote { font-size: 1.35rem; }
+      .cover-doodles { justify-content: center; }
+      .cover-doodles svg { width: 58px; height: 58px; }
+      .cover-doodles svg:nth-child(2) { width: 70px; height: 70px; }
+      .cover-doodles svg:nth-child(3) { width: 74px; height: 74px; }
+
+      .overview { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .ov { grid-template-columns: 34px 1fr; padding: 6px 8px 6px 6px; }
+      .ov svg { width: 34px; height: 34px; }
+      .ov .t { font-size: .8rem; }
+
+      .sec-title .big { font-size: 1.7rem; }
+      .passes, .info-row { grid-template-columns: 1fr; }
+      .stay { grid-template-columns: 96px 1fr; gap: 14px; }
+      .stay h3 { font-size: 1.15rem; }
+
+      .dh { grid-template-columns: 1fr auto; gap: 12px; }
+      .dh .vr { display: none; }
+      .dh-left { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+      .dh-left .big { font-size: 1.6rem; }
+      .dh-left .marker { font-size: 1rem; }
+      .dh-left .hand { display: none; }
+      .dh-mid { text-align: left; }
+      .dh-mid .big { font-size: 1.75rem; }
+      .dh-mid .mo { font-size: 1rem; }
+      .dh-mid .ttl { font-size: 1rem; }
+      .dh .cal-grid { grid-template-columns: repeat(7, 18px); font-size: .7rem; line-height: 17px; }
+
+      .route { --fw: 88px; }
+      .stop { column-gap: 14px; }
+      .frame { border-width: 3px; padding: 4px; }
+      .time { font-size: 1.3rem; }
+      .txt h3 { font-size: 1.2rem; }
+      .txt .notes { font-size: .88rem; }
+      .move { height: 54px; }
+      .move.has-ticket { height: 92px; }
+      .ticket { padding: 6px 10px 5px 8px; gap: 8px; }
+      .ticket .micon { width: 28px; height: 22px; }
+      .ticket b { font-size: .95rem; }
+      .ticket small { font-size: .74rem; }
+      .freeday { grid-template-columns: 1fr; }
+      .freeday .fcol { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; animation: none !important; }
     }
   </style>
 </head>
 
 <body>
 
-  <!-- ═ HERO ═ -->
-  <div class="hero">
-    <div class="hero-dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-    </div>
-    <p class="hero-eyebrow">Travel to</p>
-    <h1>BUSAN</h1>
-    <p class="hero-sub">🇰🇷 2026 釜山自由行 · 六天五夜</p>
+  <!-- ==========================================================
+       手繪插圖（SVG symbols）
+       ========================================================== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-plane" viewBox="0 0 64 64">
+        <path d="M6 32q0-3 4-3h40q8 0 8 3t-8 3H10q-4 0-4-3z" fill="#d6dff4" />
+        <path d="M26 29l8-18h5l-3 18M26 35l8 18h5l-3-18M11 29l-2-9h4l6 9M11 35l-2 9h4l6-9" fill="#fff" />
+        <path d="M2 20h7M4 44h7M50 32h2" />
+      </symbol>
+      <symbol id="i-suitcase" viewBox="0 0 64 64">
+        <rect x="12" y="22" width="40" height="30" rx="5" fill="#d6dff4" />
+        <path d="M25 22v-6q0-3 3-3h8q3 0 3 3v6M22 22v30M42 22v30" />
+        <circle cx="20" cy="56" r="2.5" />
+        <circle cx="44" cy="56" r="2.5" />
+        <circle cx="32" cy="36" r="5" fill="#fcd664" />
+      </symbol>
+      <symbol id="i-hotel" viewBox="0 0 64 64">
+        <path d="M42 58V30h12v28M8 58V38h14v20" fill="#fff" />
+        <path d="M22 58V18L32 8l10 10v40" fill="#d6dff4" />
+        <path d="M26 24h12M26 30h12M26 36h12M26 42h12M26 48h12M46 36h4M46 42h4M46 48h4M12 44h6M12 50h6M4 58h56M32 8V3" />
+      </symbol>
+      <symbol id="i-market" viewBox="0 0 64 64">
+        <path d="M32 3l1.5 3 3 .5-2 2 .5 3-3-1.5-3 1.5.5-3-2-2 3-.5z" fill="#fcd664" />
+        <path d="M12 22l4-10h32l4 10" />
+        <path d="M14 30v26M50 30v26" />
+        <rect x="12" y="44" width="40" height="8" fill="#d6dff4" />
+        <circle cx="20" cy="40" r="3" fill="#e9a1a0" />
+        <circle cx="28" cy="40" r="3" fill="#fcd664" />
+        <circle cx="36" cy="40" r="3" fill="#e9a1a0" />
+        <circle cx="44" cy="40" r="3" fill="#bfe0d1" />
+        <path d="M10 22h44v6q-5.5 6-11 0-5.5 6-11 0-5.5 6-11 0-5.5 6-11 0z" fill="#fcd664" />
+        <path d="M21 22v6M32 22v6M43 22v6" />
+      </symbol>
+      <symbol id="i-masks" viewBox="0 0 64 64">
+        <path d="M8 12q14-6 26 0 2 20-13 28Q6 32 8 12z" fill="#fff" />
+        <path d="M13 20q3-3 6 0M23 20q3-3 6 0M14 28q7 7 14 0" />
+        <path d="M30 24q14-6 26 0 2 20-13 28-15-8-13-28z" fill="#d6dff4" />
+        <path d="M35 33q3 3 6 0M45 33q3 3 6 0M37 45q6-5 12 0M21 40q2 10-4 16M43 52q4 4 2 8" />
+      </symbol>
+      <symbol id="i-fireworks" viewBox="0 0 64 64">
+        <path d="M22 6v7M22 27v7M8 20h7M29 20h7M12 10l5 5M27 25l5 5M32 10l-5 5M12 30l5-5" />
+        <circle cx="22" cy="20" r="2.5" fill="#fcd664" />
+        <path d="M46 20v5M46 35v5M36 30h5M51 30h5M39 23l3.5 3.5M49.5 33.5l3.5 3.5M53 23l-3.5 3.5M39 37l3.5-3.5" />
+        <circle cx="46" cy="30" r="2" fill="#e9a1a0" />
+        <path d="M54 8v4M52 10h4M8 40v4M6 42h4" />
+        <path d="M4 58h8v-8h6v-6l3-6 3 6v14h6V48h8v10h6v-6h8v6h8" fill="#d6dff4" />
+      </symbol>
+      <symbol id="i-parade" viewBox="0 0 64 64">
+        <path d="M4 10q28 14 56 0" />
+        <path d="M11 13.5l4 9 4-7.5zM27 16.8l5 9 4-9zM44 15.5l4 8.5 3-10.5z" fill="#fcd664" />
+        <path d="M17 40v12q15 8 30 0V40" fill="#e9a1a0" />
+        <ellipse cx="32" cy="40" rx="15" ry="5" fill="#fff" />
+        <path d="M17 45l6 8 6-9 6 9 6-9 6 7M18 28l9 9M46 28l-9 9" />
+        <circle cx="17" cy="27" r="2" fill="#fcd664" />
+        <circle cx="47" cy="27" r="2" fill="#fcd664" />
+      </symbol>
+      <symbol id="i-arcade" viewBox="0 0 64 64">
+        <rect x="8" y="26" width="48" height="30" fill="#d6dff4" />
+        <path d="M6 26l26-16 26 16" fill="#fff" />
+        <circle cx="32" cy="19" r="3" />
+        <path d="M14 56V42a5 5 0 0 1 10 0v14M27 56V42a5 5 0 0 1 10 0v14M40 56V42a5 5 0 0 1 10 0v14" fill="#fff" />
+        <path d="M18 32h28M4 58h56" />
+      </symbol>
+      <symbol id="i-clapper" viewBox="0 0 64 64">
+        <rect x="10" y="30" width="44" height="26" rx="2" fill="#d6dff4" />
+        <path d="M10 30l42-12 2 6-42 12z" fill="#fff" />
+        <path d="M19 27.5l5 5M29 24.6l5 5M39 21.8l5 5" />
+        <path d="M32 36l2.4 5 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4-3.9-3.8 5.4-.8z" fill="#fcd664" />
+      </symbol>
+      <symbol id="i-camera" viewBox="0 0 64 64">
+        <rect x="8" y="22" width="48" height="32" rx="5" fill="#d6dff4" />
+        <path d="M22 22l3-6h14l3 6M8 30h12M44 30h12" />
+        <circle cx="32" cy="38" r="10" fill="#fff" />
+        <circle cx="32" cy="38" r="5" />
+        <rect x="46" y="25" width="6" height="3" fill="#fcd664" />
+      </symbol>
+      <symbol id="i-houses" viewBox="0 0 64 64">
+        <path d="M6 58V28l8-8 8 8v30" fill="#e9a1a0" />
+        <path d="M22 58V24h16v34" fill="#fcd664" />
+        <path d="M38 58V30l9-9 9 9v28" fill="#bfe0d1" />
+        <path d="M11 34h6v6h-6zM27 30h6v6h-6zM43 36h8v6h-8z" fill="#fff" />
+        <path d="M11 58V48h6v10M27 58V46a3 3 0 0 1 6 0v12M44 58v-9h6v9M2 58h60" />
+      </symbol>
+      <symbol id="i-flower" viewBox="0 0 64 64">
+        <path d="M26 40l-5-12M32 40V22M38 40l5-12M31 32q-7-1-8-6 6 0 8 6zM33 30q6-2 8-6-6 0-8 6z" />
+        <circle cx="20" cy="24" r="6" fill="#e9a1a0" />
+        <circle cx="20" cy="24" r="2" fill="#fcd664" />
+        <circle cx="32" cy="16" r="6.5" fill="#fcd664" />
+        <circle cx="32" cy="16" r="2" fill="#fff" />
+        <circle cx="44" cy="24" r="6" fill="#bfe0d1" />
+        <circle cx="44" cy="24" r="2" fill="#fcd664" />
+        <path d="M18 38l14 22 14-22z" fill="#d6dff4" />
+        <path d="M24 44h16" />
+      </symbol>
+      <symbol id="i-hanger" viewBox="0 0 64 64">
+        <path d="M28 10a4 4 0 1 1 4 4v4L8 32h48L32 18" />
+        <path d="M18 32l-6 26h40l-6-26" fill="#d6dff4" />
+        <path d="M26 32l6 8 6-8M32 40v14" />
+        <circle cx="35" cy="45" r=".8" />
+        <circle cx="35" cy="51" r=".8" />
+        <path d="M44 42l9 2-1 6-9-1z" fill="#fcd664" />
+      </symbol>
+      <symbol id="i-museum" viewBox="0 0 64 64">
+        <path d="M6 22L32 8l26 14z" fill="#d6dff4" />
+        <circle cx="32" cy="17" r="2.5" />
+        <path d="M8 22h48v5H8zM14 27v22M23 27v22M32 27v22M41 27v22M50 27v22" />
+        <rect x="8" y="49" width="48" height="4" fill="#fff" />
+        <rect x="4" y="53" width="56" height="5" fill="#d6dff4" />
+      </symbol>
+      <symbol id="i-trafalgar" viewBox="0 0 64 64">
+        <rect x="20" y="46" width="22" height="12" fill="#d6dff4" />
+        <path d="M29 46V16h4v30M27 16h8" fill="#fff" />
+        <circle cx="31" cy="11" r="2.5" fill="#fcd664" />
+        <path d="M31 8V4M2 58h60" />
+        <path d="M45 50h16q-2 6-8 6t-8-6z" fill="#d6dff4" />
+        <path d="M53 50V40M53 40q-5 0-6 8M53 40q5 0 6 8M8 58v-4q0-4 4-4h3q3 0 3 4v4M8 50q-2-3 1-5" />
+      </symbol>
+      <symbol id="i-lantern" viewBox="0 0 64 64">
+        <path d="M4 8q28 10 56 0" />
+        <path d="M20 12v4M44 13v6" />
+        <circle cx="20" cy="30" r="11" fill="#e9a1a0" />
+        <circle cx="44" cy="33" r="10" fill="#fcd664" />
+        <path d="M15 16h10v3H15zM15 41h10v3H15zM39 19h10v3H39zM39 43h10v3H39z" fill="#fff" />
+        <path d="M20 19v22M14.5 21q-3 9 0 18M25.5 21q3 9 0 18M44 22v21M39 24q-3 9 0 18M49 24q3 9 0 18M20 44v8M18 52h4M44 46v8M42 54h4" />
+      </symbol>
+      <symbol id="i-train" viewBox="0 0 64 64">
+        <rect x="16" y="10" width="32" height="40" rx="9" fill="#d6dff4" />
+        <rect x="21" y="16" width="22" height="12" rx="2" fill="#fff" />
+        <circle cx="23" cy="40" r="2.5" fill="#fcd664" />
+        <circle cx="41" cy="40" r="2.5" fill="#fcd664" />
+        <path d="M28 35h8M22 50l-8 10M42 50l8 10M18 55h28" />
+      </symbol>
+      <symbol id="i-minster" viewBox="0 0 64 64">
+        <path d="M10 58V20h10v38M44 58V20h10v38" fill="#d6dff4" />
+        <path d="M10 20v-5M15 20v-7M20 20v-5M44 20v-5M49 20v-7M54 20v-5M15 28v8M49 28v8" />
+        <path d="M20 58V32l12-10 12 10v26" fill="#fff" />
+        <circle cx="32" cy="34" r="4.5" fill="#fcd664" />
+        <path d="M28 58v-8q4-6 8 0v8M4 58h56" />
+      </symbol>
+      <symbol id="i-wall" viewBox="0 0 64 64">
+        <path d="M4 58V38h4v-4h4v4h4v-4h4v4h2V22h4v-5h4v5h4v-5h4v5h4v16h2v-4h4v4h4v-4h4v4h4v20z" fill="#d6dff4" />
+        <path d="M27 58V46a5 5 0 0 1 10 0v12" fill="#fff" />
+        <path d="M32 28v5M8 46h6M12 52h6M48 46h6M50 52h6" />
+      </symbol>
+      <symbol id="i-dino" viewBox="0 0 64 64">
+        <ellipse cx="28" cy="40" rx="15" ry="8" fill="#d6dff4" />
+        <path d="M40 36q8-8 8-22M46 14q0-4 5-4 6 0 6 3t-6 3h-5M13 40q-9 2-10 12M20 46v10M26 47v9M34 47v9M39 45v11M22 34v12M28 32v16M34 33v14M2 58h60" />
+        <circle cx="51" cy="12" r=".8" />
+      </symbol>
+      <symbol id="i-vase" viewBox="0 0 64 64">
+        <path d="M27 8v5q-11 7-11 22 0 14 9 19h14q9-5 9-19 0-15-11-22V8" fill="#d6dff4" />
+        <path d="M24 8h16M17 30h30M17 40h30M20 35q3-3 6 0t6 0 6 0 6 0M22 58h20" />
+        <path d="M30 24l2-3 2 3-2 3z" fill="#fcd664" />
+      </symbol>
+      <symbol id="i-tent" viewBox="0 0 64 64">
+        <path d="M32 12V4l7 2.5-7 2.5" fill="#fcd664" />
+        <rect x="11" y="30" width="42" height="26" fill="#fff" />
+        <path d="M19 30v26M45 30v26" />
+        <path d="M32 12L8 30h48z" fill="#e9a1a0" />
+        <path d="M32 12l-10 18M32 12l10 18" />
+        <path d="M26 56l6-18 6 18" fill="#d6dff4" />
+        <path d="M6 14v4M4 16h4M58 16v4M56 18h4M4 56h56" />
+      </symbol>
+      <symbol id="i-meal" viewBox="0 0 64 64">
+        <circle cx="32" cy="36" r="15" fill="#fff" />
+        <circle cx="32" cy="36" r="9" fill="#d6dff4" />
+        <path d="M10 20v8q0 3 3 3t3-3v-8M13 20v8M13 31v22M52 53V20q5 4 4 14h-4M29 16q-2-3 0-6M35 16q-2-3 0-6" />
+      </symbol>
+      <symbol id="i-note" viewBox="0 0 64 64">
+        <rect x="14" y="8" width="34" height="48" rx="3" fill="#fff" />
+        <path d="M14 16h-4M14 26h-4M14 36h-4M14 46h-4M20 20h22M20 28h22M20 36h14" />
+        <path d="M36 54l18-22 5 4-18 22-6 1z" fill="#fcd664" />
+        <path d="M52 34l5 4" />
+      </symbol>
+      <symbol id="i-home" viewBox="0 0 64 64">
+        <path d="M16 26v30h32V26" fill="#d6dff4" />
+        <path d="M10 30l22-18 22 18M2 56h60" />
+        <path d="M32 47q-9-6-9-11 0-5 5-5 3 0 4 3 1-3 4-3 5 0 5 5 0 5-9 11z" fill="#e9a1a0" />
+      </symbol>
+      <symbol id="i-bus" viewBox="0 0 64 64">
+        <rect x="6" y="14" width="52" height="36" rx="5" fill="#e9a1a0" />
+        <path d="M10 19h44v9H10z" fill="#fff" />
+        <path d="M21 19v9M32 19v9M43 19v9" />
+        <path d="M20 33h34v8H20z" fill="#fff" />
+        <rect x="10" y="33" width="6" height="13" fill="#fff" />
+        <circle cx="19" cy="51" r="4.5" fill="#fff" />
+        <circle cx="46" cy="51" r="4.5" fill="#fff" />
+      </symbol>
+      <symbol id="i-phone" viewBox="0 0 64 64">
+        <path d="M20 58V16q0-6 12-8 12 2 12 8v42z" fill="#e9a1a0" />
+        <rect x="20" y="15" width="24" height="5" fill="#fff" />
+        <rect x="24" y="24" width="16" height="22" fill="#fff" />
+        <path d="M29.3 24v22M34.6 24v22M24 31.3h16M24 38.6h16M16 58h32" />
+      </symbol>
+      <symbol id="i-bigben" viewBox="0 0 64 64">
+        <path d="M24 58V26h16v32" fill="#d6dff4" />
+        <path d="M22 26h20M24 26l2-8h12l2 8" />
+        <path d="M27 18l5-14 5 14" fill="#fcd664" />
+        <circle cx="32" cy="33" r="5" fill="#fff" />
+        <path d="M32 33v-3M32 33h2M28 42v12M36 42v12M14 58h36" />
+      </symbol>
+      <symbol id="i-snow" viewBox="0 0 24 24">
+        <path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 3 3-3M9 20l3-3 3 3" />
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 64 64">
+        <path d="M32 58S14 38 14 24a18 18 0 0 1 36 0c0 14-18 34-18 34z" fill="#e9a1a0" />
+        <circle cx="32" cy="24" r="6" fill="#fff" />
+      </symbol>
+      <symbol id="i-map" viewBox="0 0 64 64">
+        <path d="M6 14l16-6 20 6 16-6v42l-16 6-20-6-16 6z" fill="#fff" />
+        <path d="M22 8v42M42 14v42" />
+        <path d="M10 40q10-12 18-4t14-10 16-6" stroke="#d23a33" />
+        <path d="M10 28q16 4 22 14t22 4" stroke="#1f8a4c" />
+      </symbol>
+      <!-- 交通小圖示（固定色） -->
+      <symbol id="m-tube" viewBox="0 0 40 30">
+        <circle cx="20" cy="15" r="10.5" fill="none" stroke="#dc241f" stroke-width="5" />
+        <rect x="3" y="12" width="34" height="6" fill="#0019a8" stroke="none" />
+      </symbol>
+      <symbol id="m-rail" viewBox="0 0 40 30">
+        <path d="M5 11h26l-6-6M35 19H9l6 6" fill="none" stroke="#d23a33" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+    </defs>
+  </svg>
 
-    <div class="collage">
-      <div class="polaroid polaroid-r1">
-        <div class="pola-art pa-teal"><img src="https://www.visitbusan.net/uploadImgs/files/cntnts/20191229153530528"
-            alt="海雲台" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="pola-cap">海雲台</div>
+  <!-- ==========================================================
+       封面
+       ========================================================== -->
+  <header class="sheet cover" id="top">
+    <div class="cover-grid">
+      <div class="c-brand">
+        <div class="big">London</div>
+        <div class="marker">memo diary</div>
+        <div class="hand blue">29 DEC 2026 – 9 JAN 2027</div>
       </div>
-      <div class="polaroid polaroid-r2">
-        <div class="pola-art pa-orange"><img
-            src="https://photo.settour.com.tw/900x600/https://www.settour.com.tw/ss_img/info/location/KUL/L0/KUL0000295/KUL0000295_143875.jpg"
-            alt="Skyline Luge" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="pola-cap">Skyline Luge</div>
+      <div class="vr"></div>
+      <div class="c-mid">
+        <div class="big">12 Days</div>
+        <div class="mid">英國倫敦自由行</div>
+        <div class="hand blue">winter · 2026 → 2027</div>
       </div>
-      <div class="polaroid polaroid-r3">
-        <div class="pola-art pa-pink"><img src="https://www.bring-you.info/imgs/2018/12/things-to-do-in-seoul-9.jpg"
-            alt="SPA Land" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="pola-cap">SPA Land</div>
+      <div class="vr"></div>
+      <div class="c-cals" id="cover-cals"></div>
+    </div>
+
+    <hr class="cover-rule">
+
+    <div class="cover-row">
+      <div>
+        <div class="script cover-quote">A frosty winter to wander and dream.</div>
+        <div class="countdown" id="countdown" hidden></div>
       </div>
-      <div class="polaroid polaroid-r4">
-        <div class="pola-art pa-green"><img
-            src="https://plus.unsplash.com/premium_photo-1661914310117-9875b2229719?w=220&q=80&auto=format&fit=crop"
-            alt="廣安大橋" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="pola-cap">廣安里遊艇</div>
+      <div class="cover-doodles" aria-hidden="true">
+        <svg><use href="#i-phone" /></svg>
+        <svg><use href="#i-bus" /></svg>
+        <svg><use href="#i-bigben" /></svg>
       </div>
     </div>
 
-    <div class="badges">
-      <div class="badge">📅 7/8（三）出發</div>
-      <div class="badge">✈️ 7/13（一）返台</div>
-      <div class="badge">🌙 6天5夜</div>
+    <div class="overview-title">
+      <span class="tape">ROUTE</span>
+      <span class="big">行程總覽</span>
     </div>
-  </div>
+    <div class="overview" id="overview"></div>
+  </header>
 
-  <!-- ═ NAV ═ -->
-  <nav class="day-nav">
-    <ul>
-      <li><a href="#ac">🏠 住宿</a></li>
-      <li class="n1"><a href="#d1">Day 1 · 7/8</a></li>
-      <li class="n2"><a href="#d2">Day 2 · 7/9</a></li>
-      <li class="n3"><a href="#d3">Day 3 · 7/10</a></li>
-      <li class="n4"><a href="#d4">Day 4 · 7/11</a></li>
-      <li class="n5"><a href="#d5">Day 5 · 7/12</a></li>
-      <li class="n6"><a href="#d6">Day 6 · 7/13</a></li>
-    </ul>
+  <!-- ==========================================================
+       日期導覽列
+       ========================================================== -->
+  <nav class="day-nav" aria-label="日期導覽">
+    <ul id="nav"></ul>
   </nav>
 
-  <div class="wrap">
-    <!-- ACCOMMODATION -->
-    <div id="ac" class="sec">
-      <div class="sec-label">🏠 住宿資訊</div>
-      <div class="sec-body" style="padding:0;overflow:hidden">
-        <div class="accom">
-          <div class="accom-art"></div>
-          <div class="accom-info">
-            <h3>廣安里 Airbnb<small>96 Gwangnam-ro 광안포디움프레스티지 1601호, 부산, 釜山 48303, 南韓</small></h3>
-            <div class="accom-rows">
-              <div class="acr">
-                <div class="lbl">費用</div>
-                <div class="val" style="color:var(--orange)">NT$ 27,603</div>
-              </div>
-              <div class="acr">
-                <div class="lbl">地點</div>
-                <div class="val">廣安里</div>
-              </div>
-              <div class="acr">
-                <div class="lbl">入住</div>
-                <div class="val">7/8 · 下午 3:00</div>
-              </div>
-              <div class="acr">
-                <div class="lbl">退房</div>
-                <div class="val">7/13 · 上午 10:30</div>
-              </div>
+  <main>
+    <!-- ==========================================================
+         旅遊資訊（航班 / 住宿 / 待辦 / 連結）
+         ========================================================== -->
+    <section class="sheet" id="info">
+      <div class="sec-title">
+        <span class="big">Travel Info</span>
+        <span class="hand blue">旅遊資訊</span>
+      </div>
+
+      <!-- 航班 -->
+      <h2 class="sub-h">✈ 航班 Flights</h2>
+      <div class="passes">
+        <div class="pass">
+          <div class="pass-head"><span class="tape">去程 OUTBOUND</span><span class="d">12/29（二）台北 → 倫敦</span></div>
+          <div class="leg">
+            <div class="pt"><div class="code">TPE</div><div class="tm">23:00</div><div class="ap">12/29 · 桃園 T2</div></div>
+            <div class="fly"><span class="fno">EK367</span><div class="line"><svg><use href="#i-plane" /></svg></div>9h 45m</div>
+            <div class="pt"><div class="code">DXB</div><div class="tm">04:45</div><div class="ap">12/30 · 杜拜 T3</div></div>
+          </div>
+          <div class="layover">杜拜轉機 3 小時 · 行李直掛</div>
+          <div class="leg">
+            <div class="pt"><div class="code">DXB</div><div class="tm">07:45</div><div class="ap">12/30 · 杜拜 T3</div></div>
+            <div class="fly"><span class="fno">EK001</span><div class="line"><svg><use href="#i-plane" /></svg></div>7h 55m</div>
+            <div class="pt"><div class="code">LHR</div><div class="tm">11:40</div><div class="ap">12/30 · 希斯洛 T3</div></div>
+          </div>
+          <div class="pass-foot">阿聯酋航空 · 經濟艙 · A380-800 · 含餐</div>
+        </div>
+
+        <div class="pass">
+          <div class="pass-head"><span class="tape">回程 RETURN</span><span class="d">1/8（五）倫敦 → 台北</span></div>
+          <div class="leg">
+            <div class="pt"><div class="code">STN</div><div class="tm">14:05</div><div class="ap">1/8 · 斯坦斯特</div></div>
+            <div class="fly"><span class="fno">EK066</span><div class="line"><svg><use href="#i-plane" /></svg></div>6h 55m</div>
+            <div class="pt"><div class="code">DXB</div><div class="tm">01:00</div><div class="ap">1/9 · 杜拜 T3</div></div>
+          </div>
+          <div class="layover">杜拜轉機 2 小時 40 分 · 行李直掛</div>
+          <div class="leg">
+            <div class="pt"><div class="code">DXB</div><div class="tm">03:40</div><div class="ap">1/9 · 杜拜 T3</div></div>
+            <div class="fly"><span class="fno">EK366</span><div class="line"><svg><use href="#i-plane" /></svg></div>7h 55m</div>
+            <div class="pt"><div class="code">TPE</div><div class="tm">15:35</div><div class="ap">1/9 · 桃園 T2</div></div>
+          </div>
+          <div class="pass-foot">阿聯酋航空 · 經濟艙 · 777-300ER / A380-800 · 含餐</div>
+        </div>
+      </div>
+
+      <!-- 住宿 -->
+      <h2 class="sub-h">⌂ 住宿 Stay</h2>
+      <div class="stay">
+        <div class="frame" style="--rot:-3deg">
+          <span class="tape">STAY</span>
+          <div class="in"><svg aria-hidden="true"><use href="#i-hotel" /></svg></div>
+        </div>
+        <div>
+          <h3><a href="https://maps.app.goo.gl/UdLxb8xAVDfLqnTG6" target="_blank" rel="noopener">Cove – Landmark Pinnacle, Canary Wharf</a></h3>
+          <div class="muted">15 Westferry Rd, London E14 8FQ 英國</div>
+          <div class="kv">
+            <div>入住<b>15:00</b></div>
+            <div>退房<b>11:00</b></div>
+          </div>
+          <div class="muted">提供牙刷、浴巾、室內拖鞋</div>
+          <div class="memo-tip">✎ 可以考慮自備衣架</div>
+        </div>
+      </div>
+
+      <!-- 待辦 + 連結 -->
+      <h2 class="sub-h">✓ 待辦 & 連結</h2>
+      <div class="info-row">
+        <div class="todo">
+          <span class="tape">TO DO</span>
+          <ul id="todo"></ul>
+          <div class="todo-count" id="todo-count"></div>
+        </div>
+        <div class="links">
+          <a class="btn" href="https://maps.app.goo.gl/mDQFyiuMRvVRfXPA8" target="_blank" rel="noopener">
+            <svg aria-hidden="true" style="color:var(--ink)"><use href="#i-pin" /></svg>
+            <span>Google Map 英國景點<small>所有景點都存在這張地圖</small></span>
+            <span class="arr">→</span>
+          </a>
+          <details class="map">
+            <summary class="btn">
+              <svg aria-hidden="true" style="color:var(--ink)"><use href="#i-map" /></svg>
+              <span>倫敦地鐵圖<small>點開查看</small></span>
+              <span class="arr">→</span>
+            </summary>
+            <div class="map-img">
+              <a href="tube-map.png" target="_blank" rel="noopener"><img src="tube-map.png" alt="倫敦地鐵路線圖" loading="lazy"></a>
+              <a href="tube-map.png" target="_blank" rel="noopener">開新分頁放大看 ↗</a>
             </div>
-            <div class="accom-tip">🪥 附牙刷、毛巾、室內拖鞋 ｜ 自備：衣架</div>
-          </div>
+          </details>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="div">✦ · · ✦ · · ✦ · · ✦ · · ✦</div>
-    <div class="sec-label" style="border-radius:8px;font-size:0.95rem;margin-bottom:1.25rem">🗓️ 每日行程</div>
-
-    <!-- DAY 1 -->
-    <div id="d1" class="day-card d1">
-      <div class="day-header d1h" data-e="✈️">
-        <div class="day-badge">
-          <div class="d">DAY</div>
-          <div class="n">01</div>
-        </div>
-        <div class="day-head-text">
-          <h2>抵達釜山！</h2>
-          <div class="day-date">7月8日（三）</div>
-        </div>
-      </div>
-      <div class="day-banner d1b"></div>
-      <div class="day-body">
-
-        <!-- Flight Card -->
-        <div
-          style="background:linear-gradient(135deg,#00B4D8,#0077B6);border-radius:14px;padding:1rem 1.1rem;color:#fff;position:relative;overflow:hidden;margin-bottom:1.25rem">
-          <div style="position:absolute;right:-10px;top:50%;transform:translateY(-50%);font-size:5rem;opacity:0.1">✈️
-          </div>
-          <div
-            style="font-size:0.68rem;font-weight:900;opacity:0.75;text-transform:uppercase;letter-spacing:1px;margin-bottom:0.3rem">
-            去程 Outbound</div>
-          <div style="font-size:1rem;font-weight:900;margin-bottom:0.5rem">真航空 <span
-              style="font-family:monospace;font-size:1.05rem;background:rgba(255,255,255,0.18);border-radius:6px;padding:1px 7px">LI742</span>
-          </div>
-          <div style="display:flex;align-items:center;gap:0.5rem;font-weight:900">
-            <div style="text-align:center">
-              <div style="font-size:1.4rem;line-height:1">16:00</div>
-              <div style="font-size:0.68rem;opacity:0.8">桃園 TPE</div>
-            </div>
-            <div style="flex:1;border-top:1.5px dashed rgba(255,255,255,0.4);position:relative"><span
-                style="position:absolute;top:50%;left:50%;transform:translate(-50%,-55%);font-size:0.8rem">✈</span>
-            </div>
-            <div style="text-align:center">
-              <div style="font-size:1.4rem;line-height:1">19:20</div>
-              <div style="font-size:0.68rem;opacity:0.8">金海 PUS</div>
-            </div>
-          </div>
-          <div style="margin-top:0.5rem;font-size:0.72rem;opacity:0.7;font-weight:700">7月8日（三）· 飛行約 2h 20m</div>
-        </div>
-
-        <table class="sched">
-          <tr>
-            <td class="t">16:00</td>
-            <td class="i">✈️</td>
-            <td class="a">真航空 LI742 桃園起飛</td>
-          </tr>
-          <tr>
-            <td class="t">19:20</td>
-            <td class="i">🛬</td>
-            <td class="a">抵達金海國際機場
-              <span class="sub">移動至民宿計程車（約 50 分）</span>
-              <div class="tags">
-                <span class="tag to">Uber 約 NT$535</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="t">21:00</td>
-            <td class="i">🏠</td>
-            <td class="a">入住廣安里 Airbnb<span class="sub">放行李、稍作休息、附近走走</span></td>
-          </tr>
-          <tr>
-            <td class="t">晚上</td>
-            <td class="i">🌙</td>
-            <td class="a">附近晚餐</td>
-          </tr>
-        </table>
-        <div class="rest">
-          <div class="ico">🍖</div>
-          <div>
-            <div class="rn">83獬豸 ／ 豬肉湯飯 돼지국밥</div>
-            <div class="rd">第一餐先補充體力！</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- DAY 2 -->
-    <div id="d2" class="day-card d2">
-      <div class="day-header d2h" data-e="🎢">
-        <div class="day-badge">
-          <div class="d">DAY</div>
-          <div class="n">02</div>
-        </div>
-        <div class="day-head-text">
-          <h2>膠囊列車 × Skyline Luge × Outlet</h2>
-          <div class="day-date">7月9日（四）</div>
-        </div>
-      </div>
-      <div class="day-banner d2b"></div>
-      <div class="day-body">
-        <table class="sched">
-          <tr>
-            <td class="t">09:00</td>
-            <td class="i">🚇</td>
-            <td class="a">出發 → 松亭站<span class="sub">從民宿約 30 分鐘</span></td>
-          </tr>
-          <tr>
-            <td class="t">09:30</td>
-            <td class="i">🎟️</td>
-            <td class="a">兌換海岸列車票（釜山通行證）</td>
-          </tr>
-          <tr>
-            <td class="t">10:00</td>
-            <td class="i">🛷</td>
-            <td class="a">Skyline Luge 滑板賽道<span class="sub">計程車 8 分 ／ 公車 1001·181·100 約 20 分</span>
-              <div class="tags"><span class="tag ty">含釜山通行證</span></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="t">11:30</td>
-            <td class="i">🛍️</td>
-            <td class="a">東釜山 Lotte Outlet<span class="sub">步行 8 分 ｜ 食堂午餐</span></td>
-          </tr>
-          <tr>
-            <td class="t">17:00</td>
-            <td class="i">🚉</td>
-            <td class="a">回到松亭站</td>
-          </tr>
-          <tr>
-            <td class="t">18:00</td>
-            <td class="i">🚂</td>
-            <td class="a">海雲台膠囊列車 蔚浦 → 青沙浦<span class="sub">全程約 30 分鐘，超美海景！</span>
-              <div class="tags"><span class="tag ty">含釜山通行證</span></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="t">20:00</td>
-            <td class="i">🌊</td>
-            <td class="a">沿海岸步行至海雲台海水浴場<span class="sub">步行約 15 分鐘</span></td>
-          </tr>
-        </table>
-        <div class="rest">
-          <div class="ico">🦀</div>
-          <div>
-            <div class="rn">螃蟹當 게장 + 海雲台傳統市場</div>
-            <div class="rd">晚餐：道地螃蟹料理，再逛逛傳統市場</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- DAY 3 -->
-    <div id="d3" class="day-card d3">
-      <div class="day-header d3h" data-e="🎨">
-        <div class="day-badge">
-          <div class="d">DAY</div>
-          <div class="n">03</div>
-        </div>
-        <div class="day-head-text">
-          <h2>松島纜車 × 白淺灘文化村 × 南浦洞</h2>
-          <div class="day-date">7月10日（五）</div>
-        </div>
-      </div>
-      <div class="day-banner d3b"></div>
-      <div class="day-body">
-        <table class="sched">
-          <tr>
-            <td class="t">10:30</td>
-            <td class="i">🚡</td>
-            <td class="a">松島天空公園 海上纜車<span class="sub">計程車約 25 分 ｜ 來回 ~20 分鐘</span>
-              <div class="tags"><span class="tag tp">含釜山通行證</span></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="t">11:30</td>
-            <td class="i">🌉</td>
-            <td class="a">松島龍宮雲橋<span class="sub">步行 8 分鐘</span></td>
-          </tr>
-          <tr>
-            <td class="t">12:00</td>
-            <td class="i">🎨</td>
-            <td class="a">白淺灘文化村 午餐 + 打卡<span class="sub">計程車約 10 分 </span>
-              <div class="tags"><span class="tag tp">必去打卡</span></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="t">16:00</td>
-            <td class="i">🏙️</td>
-            <td class="a">南浦洞商圈<span class="sub">計程車 15 分 ／ 公車 9·6 約 25 分</span>
-              <div class="tags">
-                <span class="tag tp">BIFF 廣場</span>
-                <span class="tag tp">國際市場</span>
-                <span class="tag tp">罐頭市場</span>
-                <span class="tag tp">札嘎其市場</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="t">晚上</td>
-            <td class="i">🛒</td>
-            <td class="a">Lotte Mart 採購日用品</td>
-          </tr>
-        </table>
-        <div class="rest">
-          <div class="ico">🐙</div>
-          <div>
-            <div class="rn">南浦洞市場海鮮</div>
-            <div class="rd">晚餐：新鮮海鮮、活章魚道地料理</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- DAY 4 -->
-    <div id="d4" class="day-card d4">
-      <div class="day-header d4h" data-e="♨️">
-        <div class="day-badge">
-          <div class="d">DAY</div>
-          <div class="n">04</div>
-        </div>
-        <div class="day-head-text">
-          <h2>新世界百貨 × SPA Land × 無人機秀</h2>
-          <div class="day-date">7月11日（六）</div>
-        </div>
-      </div>
-      <div class="day-banner d4b"></div>
-      <div class="day-body">
-        <table class="sched">
-          <tr>
-            <td class="t">11:00</td>
-            <td class="i">🥞</td>
-            <td class="a">Coffee come and see me</span>
-            </td>
-          </tr>
-          <tr>
-            <td class="t">中午</td>
-            <td class="i">💄</td>
-            <td class="a">新世界百貨<span class="sub">地鐵 2 號線約 20 分</span>
-              <div class="tags">
-                <span class="tag tb">B2 Marithe 化妝品</span>
-                <span class="tag tb">1F Tamburins 香水</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="t">下午</td>
-            <td class="i">♨️</td>
-            <td class="a">SPA Land 汗蒸幕<span class="sub">4h 基本票；消費 ₩10,000 升級至 6 小時</span>
-              <div class="tags"><span class="tag ty">含釜山通行證</span></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="t">傍晚</td>
-            <td class="i">🛒</td>
-            <td class="a">Lotte Mart 採購</td>
-          </tr>
-          <tr>
-            <td class="t">20:00</td>
-            <td class="i">✨</td>
-            <td class="a">廣安大橋無人機燈光秀<span class="sub">兩場次（20:00 / 21:00）釜山最夢幻夜景！</span>
-              <div class="tags"><span class="tag ty">必看！</span><span class="tag tb">廣安里海邊</span></div>
-            </td>
-          </tr>
-        </table>
-        <div class="rest">
-          <div class="ico">🍜</div>
-          <div>
-            <div class="rn">SPA Land 拉麵 + 炸雞外帶</div>
-            <div class="rd">邊吃炸雞邊看無人機秀！</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- DAY 5 -->
-    <div id="d5" class="day-card d5">
-      <div class="day-header d5h" data-e="⛵">
-        <div class="day-badge">
-          <div class="d">DAY</div>
-          <div class="n">05</div>
-        </div>
-        <div class="day-head-text">
-          <h2>西面掃貨 × 遊艇夜航</h2>
-          <div class="day-date">7月12日（日）</div>
-        </div>
-      </div>
-      <div class="day-banner d5b"></div>
-      <div class="day-body">
-        <table class="sched">
-          <tr>
-            <td class="t">早上</td>
-            <td class="i">☕</td>
-            <td class="a">西面市場 咖啡一條街
-              <div class="tags">
-                <span class="tag tk">Diart Coffee</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="t">中午</td>
-            <td class="i">👗</td>
-            <td class="a">西面市場 特色商店大採購<span class="sub">地鐵 2 號線約 20 分</span>
-              <div class="tags">
-                <span class="tag tk">Sappun 服飾</span>
-                <span class="tag tk">Bracket Table 廚具</span>
-                <span class="tag tk">AVIVERE 飾品/手機殼</span>
-                <span class="tag tk">아홉수소녀 街頭服飾</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="t">中午</td>
-            <td class="i">🍽</td>
-            <td class="a">西面市場 必吃美食
-              <div class="tags">
-                <span class="tag tk">春夏秋冬小麥麵 冷麵</span>
-                <span class="tag tk">螞蟻家 辣炒章魚</span>
-                <span class="tag tk">松亭3代 豬肉湯飯</span>
-                <span class="tag tk">咖啡一條街</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="t">晚上</td>
-            <td class="i">🏬</td>
-            <td class="a">Lotte 百貨 + E-Mart Traders<span class="sub">最後補貨！零食伴手禮一次買齊</span></td>
-          </tr>
-          <tr>
-            <td class="t">21:30</td>
-            <td class="i">⛵</td>
-            <td class="a">廣安大橋夜間遊艇<span class="sub">從住宿步行 8 分 ｜ 約 NT$500/人（KKDAY）</span>
-              <div class="tags"><span class="tag ty">🌟 煙火秀！</span></div>
-            </td>
-          </tr>
-        </table>
-        <div class="rest">
-          <div class="ico">🔥</div>
-          <div>
-            <div class="rn">83獬豸 韓式烤肉</div>
-            <div class="rd">最後一晚！吃頓好的慶祝完美行程</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- DAY 6 -->
-    <div id="d6" class="day-card d6">
-      <div class="day-header d6h" data-e="🏠">
-        <div class="day-badge">
-          <div class="d">DAY</div>
-          <div class="n">06</div>
-        </div>
-        <div class="day-head-text">
-          <h2>依依不捨，返程</h2>
-          <div class="day-date">7月13日（一）</div>
-        </div>
-      </div>
-      <div class="day-banner d6b"></div>
-      <div class="day-body">
-
-        <!-- Return Flight Card -->
-        <div
-          style="background:linear-gradient(135deg,#6B7280,#4B5563);border-radius:14px;padding:1rem 1.1rem;color:#fff;position:relative;overflow:hidden;margin-bottom:1.25rem">
-          <div style="position:absolute;right:-10px;top:50%;transform:translateY(-50%);font-size:5rem;opacity:0.1">🏠
-          </div>
-          <div
-            style="font-size:0.68rem;font-weight:900;opacity:0.75;text-transform:uppercase;letter-spacing:1px;margin-bottom:0.3rem">
-            回程 Return</div>
-          <div style="font-size:1rem;font-weight:900;margin-bottom:0.5rem">真航空 <span
-              style="font-family:monospace;font-size:1.05rem;background:rgba(255,255,255,0.18);border-radius:6px;padding:1px 7px">LI741</span>
-          </div>
-          <div style="display:flex;align-items:center;gap:0.5rem;font-weight:900">
-            <div style="text-align:center">
-              <div style="font-size:1.4rem;line-height:1">13:35</div>
-              <div style="font-size:0.68rem;opacity:0.8">金海 PUS</div>
-            </div>
-            <div style="flex:1;border-top:1.5px dashed rgba(255,255,255,0.4);position:relative"><span
-                style="position:absolute;top:50%;left:50%;transform:translate(-50%,-55%);font-size:0.8rem">✈</span>
-            </div>
-            <div style="text-align:center">
-              <div style="font-size:1.4rem;line-height:1">15:00</div>
-              <div style="font-size:0.68rem;opacity:0.8">桃園 TPE</div>
-            </div>
-          </div>
-          <div style="margin-top:0.5rem;font-size:0.72rem;opacity:0.7;font-weight:700">7月13日（一）· 飛行約 1h 25m</div>
-        </div>
-
-        <table class="sched">
-          <tr>
-            <td class="t">09:00</td>
-            <td class="i">🍳</td>
-            <td class="a">吃早餐</td>
-          </tr>
-          <tr>
-            <td class="t">10:30</td>
-            <td class="i">🧳</td>
-            <td class="a">退房<span class="sub">整理行李，準時退房</span></td>
-          </tr>
-          <tr>
-            <td class="t">11:00</td>
-            <td class="i">🛫</td>
-            <td class="a">抵達金海國際機場
-              <div style="margin-top:0.6rem;display:flex;align-items:flex-start;gap:0.5rem">
-                <div>辦理退稅<span class="sub">兩段式退稅，超過 ₩21,000 可申請</span>
-                  <div class="tags"><span class="tag tg">記得留退稅收據！</span></div>
-                </div>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="t">13:35</td>
-            <td class="i">✈️</td>
-            <td class="a" style="font-weight:900">班機起飛，再見釜山！<span class="sub">金海國際機場 출발</span></td>
-          </tr>
-        </table>
-      </div>
-    </div>
-
-    <div style="height:2rem"></div>
-  </div>
+    <!-- 每日行程由下方 JS 產生 -->
+    <div id="days"></div>
+  </main>
 
   <footer>
-    <strong>🇰🇷 2026 釜山自由行</strong><br>
-    7月8日（三）→ 7月13日（一）· 摳泥的粉絲釜山行
+    <div class="marker">London memo diary</div>
+    <div class="hand">29 DEC 2026 – 9 JAN 2027 · see you soon, London</div>
   </footer>
 
-  <!-- Back to top -->
-  <button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到頂端">
+  <!-- 回到頂端 -->
+  <button id="back-top" aria-label="回到頂端">
     <div class="btn-inner">
       <img src="S__22790154.jpg" alt="">
       <span class="top-arrow">↑</span>
@@ -1270,7 +1124,7 @@
     #back-top {
       position: fixed;
       bottom: 2rem;
-      right: 0.7rem;
+      right: 0.9rem;
       width: 6vw;
       height: 6vw;
       min-width: 53px;
@@ -1287,12 +1141,10 @@
       transition: opacity 0.3s, bottom 0.2s;
       background: none;
       z-index: 999;
+      perspective: 220px;
     }
 
-    #back-top.visible {
-      opacity: 1;
-      pointer-events: all;
-    }
+    #back-top.visible { opacity: 1; pointer-events: all; }
 
     #back-top .btn-inner {
       width: 100%;
@@ -1300,21 +1152,13 @@
       border-radius: 50%;
       overflow: hidden;
       position: relative;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
-      transition: transform 0.2s, box-shadow 0.2s;
+      border: 3px solid var(--ink);
+      box-shadow: 3px 4px 0 rgba(44, 71, 145, .25);
+      transition: transform 0.2s;
     }
 
-    #back-top:hover .btn-inner {
-      transform: scale(1.08);
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.32);
-    }
-
-    #back-top img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    #back-top:hover .btn-inner { transform: scale(1.08); }
+    #back-top img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     #back-top .top-arrow {
       position: absolute;
@@ -1325,65 +1169,422 @@
       font-size: 2rem;
       font-weight: 900;
       color: #fff;
-      background: rgba(0, 0, 0, 0.42);
-      border-radius: 50%;
+      background: rgba(44, 71, 145, 0.5);
       opacity: 0;
       transition: opacity 0.18s;
-      z-index: 2;
     }
 
-    #back-top:hover .top-arrow,
-    #back-top:active .top-arrow {
-      opacity: 1;
-    }
+    #back-top:hover .top-arrow, #back-top:active .top-arrow { opacity: 1; }
 
-    /* coin spin */
-    @keyframes coin-spin {
-      0% {
-        transform: rotateY(0deg);
-      }
-
-      100% {
-        transform: rotateY(1080deg);
-      }
-    }
-
-    #back-top {
-      perspective: 220px;
-    }
-
-    #back-top .btn-inner.spinning {
-      animation: coin-spin 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
-    }
+    @keyframes coin-spin { from { transform: rotateY(0); } to { transform: rotateY(1080deg); } }
+    #back-top .btn-inner.spinning { animation: coin-spin 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) forwards; }
   </style>
 
   <script>
+    /* ============================================================
+       ✏️ 行程資料：要改行程直接改這裡就好
+       ------------------------------------------------------------
+       每一天：
+         id      錨點代號
+         label   導覽列文字
+         dates   日期（YYYY-MM-DD），可以放兩天
+         title   當天主題
+         icon    總覽小卡圖示
+         quote   黃色手寫小語（英文較好看）
+         deco    頁尾裝飾圖示
+         stops   行程清單，兩種寫法：
+           景點  { t:'13:00', d:'12/30'(選填,跨日用), icon:'masks', title:'...',
+                   notes:['...'], warn:'紅字提醒', opt:'可去可不去', todo:'cabaret', tape:'貼紙字' }
+           交通  { move:'tube' | 'rail' | 'flight', title:'→ 目的地', sub:'說明', tape:'TUBE' }
+       可用圖示：plane suitcase hotel market masks fireworks parade arcade clapper camera
+                 houses flower hanger museum trafalgar lantern train minster wall dino
+                 vase tent meal note home bus phone bigben pin map
+       ============================================================ */
+    const DAYS = [
+      {
+        id: 'd1', label: 'Day 1–2', dates: ['2026-12-29', '2026-12-30'],
+        title: '出發！飛往倫敦', icon: 'plane', quote: 'here we go!', deco: 'bus',
+        stops: [
+          { d: '12/29', t: '23:00', icon: 'plane', title: '桃園機場 T2 出發', notes: ['阿聯酋航空 EK367 → 杜拜'] },
+          { move: 'flight', title: 'EK367 · TPE → DXB', sub: '飛行約 9 小時 45 分', tape: 'FLY' },
+          { d: '12/30', t: '04:45', icon: 'suitcase', title: '杜拜 DXB 轉機', notes: ['轉機 3 小時 · 行李直掛', '07:45 EK001 起飛'] },
+          { move: 'flight', title: 'EK001 · DXB → LHR', sub: '飛行約 7 小時 55 分', tape: 'FLY' },
+          { t: '11:40', icon: 'plane', title: '抵達倫敦希斯洛機場 T3', notes: ['入境、領行李'], tape: 'HELLO LONDON' },
+          { t: '15:30', icon: 'hotel', title: '飯店 Check-in', notes: ['Cove – Landmark Pinnacle, Canary Wharf'] },
+          { t: '17:00', icon: 'market', title: 'Southbank Centre Winter Market', notes: ['泰晤士河南岸聖誕市集'] },
+        ]
+      },
+      {
+        id: 'd3', label: 'Day 3', dates: ['2026-12-31'],
+        title: 'Cabaret + 跨年煙火', icon: 'fireworks', quote: "new year's eve!", deco: 'bigben',
+        stops: [
+          { t: '11:30', icon: 'hotel', title: '飯店出發' },
+          { move: 'tube', title: '→ Embankment', sub: '搭地鐵 約 30 min' },
+          { t: '13:00', icon: 'masks', title: 'Cabaret', notes: ['Kit Kat Club at the Playhouse Theatre', '演出約 2 hr 45 min'], todo: 'cabaret' },
+          { move: 'tube', title: '16:00 返回飯店', sub: '搭地鐵 約 40 min' },
+          { t: '16:40', icon: 'meal', title: '飯店休息 · 吃晚餐' },
+          { t: '待定', icon: 'fireworks', title: '跨年煙火觀賞區', notes: ['入場入口：Charing Cross 或 Embankment'], warn: '沒辦法從南岸過橋通過', todo: 'nye', tape: 'HAPPY NEW YEAR' },
+        ]
+      },
+      {
+        id: 'd4', label: 'Day 4', dates: ['2027-01-01'],
+        title: '元旦遊行 + Covent Garden + Leicester Square', icon: 'parade', quote: 'happy new year!', deco: 'phone',
+        stops: [
+          { t: '14:00', icon: 'hotel', title: '飯店出發' },
+          { move: 'tube', title: '→ Green Park', sub: '搭地鐵 約 30 min' },
+          { t: '15:00', icon: 'parade', title: '元旦遊行 New Year’s Day Parade', notes: ['找觀賞位置（Piccadilly 或 Regent Street）', '遊行時間 13:00 ~ 16:30'] },
+          { t: '16:30', icon: 'arcade', title: 'Covent Garden' },
+          { t: '18:30', icon: 'clapper', title: 'Leicester Square' },
+        ]
+      },
+      {
+        id: 'd5', label: 'Day 5', dates: ['2027-01-02'],
+        title: 'Portobello Road Market + Notting Hill', icon: 'houses', quote: 'pastel houses & little treasures', deco: 'camera',
+        stops: [
+          { t: '12:00', icon: 'hotel', title: '飯店出發' },
+          { move: 'tube', title: '→ Notting Hill Gate', sub: '搭地鐵 約 40 min' },
+          { t: '13:00', icon: 'camera', title: 'Portobello Road Market', notes: ['古董、復古服飾、二手商品'] },
+          { t: '15:30', icon: 'houses', title: 'Notting Hill 街區散步' },
+        ]
+      },
+      {
+        id: 'd6', label: 'Day 6', dates: ['2027-01-03'],
+        title: '東倫敦市集日', icon: 'market', quote: 'sunday market hopping', deco: 'flower',
+        stops: [
+          { t: '11:00', icon: 'hotel', title: '飯店出發' },
+          { move: 'tube', title: '→ Hoxton', sub: '搭地鐵 約 20 min' },
+          { t: '11:30', icon: 'flower', title: 'Columbia Road Flower Market', opt: '可去可不去' },
+          { t: '14:00', icon: 'hanger', title: 'Brick Lane', notes: ['復古服飾、二手商品、街頭小吃'] },
+          { t: '18:00', icon: 'market', title: 'Old Spitalfields Market', notes: ['室內市集、設計小物、服飾'] },
+        ]
+      },
+      {
+        id: 'd7', label: 'Day 7', dates: ['2027-01-04'],
+        title: 'British Museum + Trafalgar Square + Soho', icon: 'museum', quote: 'a day full of history', deco: 'lantern',
+        stops: [
+          { t: '11:00', icon: 'hotel', title: '飯店出發' },
+          { move: 'tube', title: '→ Tottenham Court Rd', sub: '搭地鐵 約 20 min' },
+          { t: '11:30', icon: 'museum', title: 'British Museum 大英博物館', notes: ['埃及館、羅塞塔石碑、希臘羅馬展區、大中庭', '建議預留 2.5 – 3 小時'] },
+          { t: '16:30', icon: 'trafalgar', title: 'Trafalgar Square' },
+          { t: '17:00', icon: 'lantern', title: 'Soho', notes: ['Carnaby Street', 'Chinatown'] },
+        ]
+      },
+      {
+        id: 'd8', label: 'Day 8', dates: ['2027-01-05'],
+        title: 'York 約克一日遊', icon: 'minster', quote: 'a little trip up north', deco: 'train',
+        stops: [
+          { t: '11:00', icon: 'hotel', title: '飯店出發' },
+          { move: 'tube', title: '→ King’s Cross St Pancras', sub: '搭地鐵 約 45 min' },
+          { t: '11:45', icon: 'train', title: 'King’s Cross → York', notes: ['搭 LNER 直達火車'] },
+          { move: 'rail', title: 'LNER 直達 York', sub: '約 2 hr', tape: 'LNER' },
+          { t: '13:45', icon: 'minster', title: '約克大教堂 York Minster' },
+          { t: '14:30', icon: 'houses', title: 'The Shambles' },
+          { t: '16:30', icon: 'wall', title: '約克城牆 City Walls', notes: ['老城區散步'] },
+          { t: '17:30', icon: 'train', title: 'York → King’s Cross', notes: ['搭 LNER 直達火車 約 2 hr'] },
+        ]
+      },
+      {
+        id: 'd9', label: 'Day 9', dates: ['2027-01-06'],
+        title: 'Natural History Museum + V&A + COME ALIVE!', icon: 'tent', quote: 'dinosaurs & a circus night', deco: 'dino',
+        stops: [
+          { t: '11:00', icon: 'hotel', title: '飯店出發' },
+          { move: 'tube', title: '→ South Kensington', sub: '搭地鐵 約 40 min' },
+          { t: '11:40', icon: 'dino', title: 'Natural History Museum 自然史博物館' },
+          { t: '15:30', icon: 'vase', title: 'V&A Museum' },
+          { t: '18:30', icon: 'pin', title: '出發前往 Empress Museum' },
+          { move: 'tube', title: '→ Empress Museum', sub: '搭地鐵 約 30 min' },
+          { t: '19:30', icon: 'tent', title: 'COME ALIVE!', notes: ['Empress Museum', '可以提前抵達參觀', '演出約 100 min'], todo: 'comealive', tape: 'SHOWTIME' },
+        ]
+      },
+      {
+        id: 'd10', label: 'Day 10', dates: ['2027-01-07'],
+        title: '自由日 · 待安排', icon: 'note', quote: 'free day, wander anywhere', deco: 'phone',
+        stops: []
+      },
+      {
+        id: 'd11', label: 'Day 11', dates: ['2027-01-08', '2027-01-09'],
+        title: '回程 · 再見倫敦', icon: 'suitcase', quote: 'until next time, london', deco: 'home',
+        stops: [
+          { t: '10:00', icon: 'suitcase', title: '飯店 Check-out' },
+          { t: '10:30', icon: 'hotel', title: '飯店出發' },
+          { move: 'tube', title: '→ Liverpool Street', sub: '搭地鐵 約 10 min' },
+          { t: '11:00', icon: 'train', title: 'Liverpool Street → Stansted Airport' },
+          { move: 'rail', title: 'Stansted Express', sub: '約 50 min', tape: 'EXPRESS' },
+          { t: '12:00', icon: 'plane', title: '抵達斯坦斯特機場 STN' },
+          { t: '14:05', icon: 'plane', title: 'EK066 起飛 → 杜拜', notes: ['飛行約 6 小時 55 分'] },
+          { d: '1/9', t: '01:00', icon: 'suitcase', title: '杜拜 DXB 轉機', notes: ['轉機 2 小時 40 分 · 行李直掛', '03:40 EK366 起飛'] },
+          { move: 'flight', title: 'EK366 · DXB → TPE', sub: '飛行約 7 小時 55 分', tape: 'FLY' },
+          { d: '1/9', t: '15:35', icon: 'home', title: '抵達桃園機場 T2', tape: 'HOME' },
+        ]
+      },
+    ];
+
+    /* ✏️ 待辦清單（打勾狀態會存在這台裝置的瀏覽器裡） */
+    const TODOS = [
+      { id: 'sim', text: '買網卡', done: true },
+      { id: 'stay', text: '訂住宿', done: true },
+      { id: 'flight', text: '訂機票', done: true },
+      { id: 'eta', text: '英國入境 ETA（出發前至少 3 個工作天提出申請）', link: 'https://england-eta.com/tw/', done: false },
+      { id: 'cabaret', text: 'Cabaret 購票', done: false, ticket: true },
+      { id: 'comealive', text: 'Come Alive! 購票', done: false, ticket: true },
+      { id: 'nye', text: '跨年煙火購票', done: true, ticket: true },
+    ];
+
+    const TRIP_START = '2026-12-29';
+    const TRIP_END = '2027-01-09';
+
+    /* ============================================================
+       以下是畫面產生程式，一般不用改
+       ============================================================ */
+    const W_EN = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
+    const W_ZH = ['日', '一', '二', '三', '四', '五', '六'];
+    const M_EN = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
+
+    const toDate = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+    const md = dt => `${dt.getMonth() + 1}/${dt.getDate()}`;
+    const ymd = dt => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const icon = (name, cls = '') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+
+    /* 日期 → 對應的 Day 錨點 */
+    const dateToDay = {};
+    DAYS.forEach(d => d.dates.forEach(x => dateToDay[x] = d.id));
+
+    const tripStart = toDate(TRIP_START), tripEnd = toDate(TRIP_END);
+    const inTrip = dt => dt >= tripStart && dt <= tripEnd;
+
+    function miniCal(year, month, circled = []) {
+      const first = new Date(year, month, 1);
+      const offset = (first.getDay() + 6) % 7;
+      const n = new Date(year, month + 1, 0).getDate();
+      let h = `<div class="cal"><div class="cal-name">${M_EN[month]} ${year}</div><div class="cal-grid">`;
+      h += ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => `<span class="h">${x}</span>`).join('');
+      for (let i = 0; i < offset; i++) h += '<span></span>';
+      for (let d = 1; d <= n; d++) {
+        const dt = new Date(year, month, d), key = ymd(dt);
+        const cls = [inTrip(dt) ? 'trip' : '', circled.includes(key) ? 'on' : ''].join(' ').trim();
+        if (dateToDay[key]) h += `<a href="#${dateToDay[key]}" class="${cls}" title="${md(dt)}">${d}</a>`;
+        else h += `<span class="${cls}">${d}</span>`;
+      }
+      return h + '</div></div>';
+    }
+
+    /* ── 待辦（含本機儲存） ── */
+    const STORE = 'london-memo-todo-v1';
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (e) { saved = {}; }
+    const isDone = id => {
+      const t = TODOS.find(x => x.id === id);
+      return id in saved ? !!saved[id] : !!(t && t.done);
+    };
+
+    function renderTodos() {
+      document.getElementById('todo').innerHTML = TODOS.map(t => `
+        <li><label>
+          <input type="checkbox" data-id="${t.id}" ${isDone(t.id) ? 'checked' : ''}>
+          <span>${esc(t.text)}${t.link ? ` <a class="lnk" href="${t.link}" target="_blank" rel="noopener">申請連結 ↗</a>` : ''}</span>
+        </label></li>`).join('');
+      updateTodoCount();
+    }
+
+    function updateTodoCount() {
+      const done = TODOS.filter(t => isDone(t.id)).length;
+      document.getElementById('todo-count').textContent = `${done} / ${TODOS.length} done`;
+    }
+
+    function ticketTag(id) {
+      const done = isDone(id);
+      return `<span class="tag ${done ? 'ok' : 'no'}" data-todo="${id}">${done ? '✓ 已購票' : '待購票'}</span>`;
+    }
+
+    document.addEventListener('change', e => {
+      const id = e.target.dataset && e.target.dataset.id;
+      if (!id) return;
+      saved[id] = e.target.checked;
+      try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch (err) { /* 無法儲存就算了 */ }
+      updateTodoCount();
+      document.querySelectorAll(`[data-todo="${id}"]`).forEach(el => el.outerHTML = ticketTag(id));
+    });
+
+    /* ── 每日頁面 ── */
+    const ROTS = [-2.5, 2, -1.5, 2.5, -2, 1.5];
+
+    function moveHTML(m, fromSide, hasTicket) {
+      const toRight = fromSide === 'l';
+      const d = toRight ? 'M0 0 C0 58 100 42 100 100' : 'M100 0 C100 58 0 42 0 100';
+      let ticket = '';
+      if (hasTicket) {
+        const ic = m.move === 'tube' ? '<svg class="micon"><use href="#m-tube"/></svg>'
+          : m.move === 'rail' ? '<svg class="micon"><use href="#m-rail"/></svg>'
+            : '<svg class="micon"><use href="#i-plane"/></svg>';
+        const tape = m.tape || (m.move === 'tube' ? 'TUBE' : m.move === 'rail' ? 'TRAIN' : 'FLY');
+        ticket = `<div class="ticket" style="--rot:${toRight ? -1.2 : 1.2}deg"><span class="tape">${esc(tape)}</span>${ic}<div><b>${esc(m.title)}</b>${m.sub ? `<small>${esc(m.sub)}</small>` : ''}</div></div>`;
+      }
+      return `<li class="move${hasTicket ? ' has-ticket' : ''}" ${hasTicket ? '' : 'aria-hidden="true"'}>
+        <svg class="trail" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>${ticket}</li>`;
+    }
+
+    function stopHTML(s, side, last, i) {
+      const notes = (s.notes || []).map(n => `<li>${esc(n)}</li>`).join('');
+      const tags = [
+        s.todo ? ticketTag(s.todo) : '',
+        s.opt ? `<span class="tag opt">${esc(s.opt)}</span>` : ''
+      ].join('');
+      const tbd = /待定|XX/i.test(s.t);
+      return `<li class="stop ${side}${last ? ' last' : ''}">
+        <div class="fcol"><div class="frame" style="--rot:${ROTS[i % ROTS.length]}deg">
+          ${s.tape ? `<span class="tape">${esc(s.tape)}</span>` : ''}
+          <div class="in">${icon(s.icon || 'pin')}</div>
+        </div></div>
+        <div class="txt">
+          <div class="when">${s.d ? `<span class="dtag">${esc(s.d)}</span>` : ''}<span class="time${tbd ? ' tbd' : ''}">${esc(s.t)}</span></div>
+          <h3>${esc(s.title)}</h3>
+          ${notes ? `<ul class="notes">${notes}</ul>` : ''}
+          ${s.warn ? `<div class="warn">${esc(s.warn)}</div>` : ''}
+          ${tags ? `<div class="tags">${tags}</div>` : ''}
+        </div>
+      </li>`;
+    }
+
+    function routeHTML(stops) {
+      let html = '', side = 'l', stopIdx = 0, pendingMove = null;
+      const total = stops.filter(s => !s.move).length;
+      stops.forEach(s => {
+        if (s.move) { pendingMove = s; return; }
+        if (stopIdx > 0) {
+          html += moveHTML(pendingMove || {}, side, !!pendingMove);
+          side = side === 'l' ? 'r' : 'l';
+        }
+        pendingMove = null;
+        html += stopHTML(s, side, stopIdx === total - 1, stopIdx);
+        stopIdx++;
+      });
+      return `<ol class="route">${html}</ol>`;
+    }
+
+    function dayHTML(day) {
+      const ds = day.dates.map(toDate);
+      const a = ds[0], b = ds[ds.length - 1];
+      const big = ds.length > 1
+        ? `${W_EN[a.getDay()].slice(0, 3)} ${a.getDate()} – ${W_EN[b.getDay()].slice(0, 3)} ${b.getDate()}`
+        : `${W_EN[a.getDay()]} ${a.getDate()}`;
+      const mo = a.getMonth() === b.getMonth()
+        ? `${M_EN[a.getMonth()]} ${a.getFullYear()}`
+        : `${M_EN[a.getMonth()].slice(0, 3)} ${a.getFullYear()} – ${M_EN[b.getMonth()].slice(0, 3)} ${b.getFullYear()}`;
+      const num = day.label.replace(/^Day\s*/, '');
+
+      const body = day.stops.length ? routeHTML(day.stops) : `
+        <div class="freeday route">
+          <div class="fcol"><div class="frame" style="--rot:-2deg"><span class="tape">FREE</span><div class="in">${icon('note')}</div></div></div>
+          <div class="lines">
+            <div class="hand">Free day · 自由安排</div>
+            <p>行程還沒排，想去哪就去哪 ✎</p>
+          </div>
+        </div>`;
+
+      return `<section class="sheet day" id="${day.id}">
+        <header class="dh">
+          <div class="dh-left">
+            <div class="big">Day ${num}</div>
+            <div class="marker">memo diary</div>
+            <div class="hand blue">LONDON 2026–27</div>
+          </div>
+          <div class="vr"></div>
+          <div class="dh-mid">
+            <h2 class="big">${big}</h2>
+            <div class="mo">${mo}</div>
+            <div class="ttl">${esc(day.title)}</div>
+          </div>
+          <div class="vr"></div>
+          <div>${miniCal(b.getFullYear(), b.getMonth(), day.dates)}</div>
+        </header>
+        ${body}
+        <div class="page-foot">
+          <div class="script">${esc(day.quote || '')}</div>
+          ${icon(day.deco || 'bus')}
+        </div>
+      </section>`;
+    }
+
+    /* ── 組裝 ── */
+    document.getElementById('cover-cals').innerHTML = miniCal(2026, 11) + miniCal(2027, 0);
+
+    document.getElementById('overview').innerHTML = DAYS.map(d => {
+      const a = toDate(d.dates[0]);
+      return `<a class="ov" href="#${d.id}">${icon(d.icon)}<div><div class="n">${d.label.toUpperCase()} · ${md(a)}</div><div class="t">${esc(d.title)}</div></div></a>`;
+    }).join('');
+
+    document.getElementById('nav').innerHTML =
+      `<li><a href="#info">INFO<small>資訊</small></a></li>` +
+      DAYS.map(d => `<li><a href="#${d.id}">${d.label.toUpperCase()}<small>${md(toDate(d.dates[0]))}</small></a></li>`).join('');
+
+    document.getElementById('days').innerHTML = DAYS.map(dayHTML).join('');
+    renderTodos();
+
+    /* 倒數 */
     (function () {
-      var btn = document.getElementById('back-top');
-      var footer = document.querySelector('footer');
-      var GAP = 16;
+      const el = document.getElementById('countdown');
+      const now = new Date(); now.setHours(0, 0, 0, 0);
+      const diff = Math.round((tripStart - now) / 86400000);
+      if (diff > 0) el.innerHTML = `出發倒數 <b>${diff}</b> 天 ✈`;
+      else if (now <= tripEnd) {
+        const id = dateToDay[ymd(now)];
+        const day = DAYS.find(d => d.id === id);
+        el.innerHTML = `旅行中 · <b>${day ? day.label.toUpperCase() : ''}</b>`;
+      } else el.innerHTML = '旅程回憶 ♡';
+      el.hidden = false;
+    })();
+
+    /* 導覽列：目前位置高亮 */
+    (function () {
+      const links = [...document.querySelectorAll('.day-nav a')];
+      const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if (!en.isIntersecting) return;
+          links.forEach(a => a.classList.remove('active'));
+          const a = map.get(en.target.id);
+          if (a) { a.classList.add('active'); a.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      map.forEach((a, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+    })();
+
+    /* 回到頂端 */
+    (function () {
+      const btn = document.getElementById('back-top');
+      const footer = document.querySelector('footer');
+      const GAP = 16;
       function update() {
         btn.classList.toggle('visible', window.scrollY > 300);
-        var footerTop = footer.getBoundingClientRect().top;
-        var vh = window.innerHeight;
+        const footerTop = footer.getBoundingClientRect().top;
+        const vh = window.innerHeight;
         btn.style.bottom = footerTop < vh ? (vh - footerTop + GAP) + 'px' : '2rem';
       }
-      window.addEventListener('scroll', update);
+      window.addEventListener('scroll', update, { passive: true });
       window.addEventListener('resize', update);
-
-      /* coin spin on click */
-      var inner = btn.querySelector('.btn-inner');
-      btn.addEventListener('click', function () {
+      const inner = btn.querySelector('.btn-inner');
+      btn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
         inner.classList.remove('spinning');
-        void inner.offsetWidth; // reflow to restart animation
+        void inner.offsetWidth;
         inner.classList.add('spinning');
-        inner.addEventListener('animationend', function () {
-          inner.classList.remove('spinning');
-        }, { once: true });
+        inner.addEventListener('animationend', () => inner.classList.remove('spinning'), { once: true });
       });
     })();
   </script>
 
+  <style>
+    /* SVG 線條樣式（給 <use> 繼承） */
+    svg use, .doodle { fill: none; }
+    .frame svg, .cover-doodles svg, .ov svg, .page-foot svg, .btn svg, .fly svg, .ticket .micon, .stay svg {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  </style>
 </body>
 
 </html>

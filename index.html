@@ -234,9 +234,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(232, 237, 247, .92);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: var(--desk);
       border-bottom: 2px solid var(--ink-3);
       margin-bottom: 28px;
     }
@@ -438,7 +436,10 @@
     details.map[open] .arr { transform: rotate(90deg); }
     details.map .map-img { margin-top: 10px; border: 3px solid var(--ink); background: #fff; padding: 6px; }
     details.map img { width: 100%; display: block; }
-    details.map .map-img a { font-size: .8rem; display: inline-block; margin-top: 6px; }
+    details.map img { height: auto; }
+    .map-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; font-size: .85rem; font-weight: 700; }
+    .credit { margin-top: 4px; font-size: .72rem; color: #8a90a2; }
+    .credit a { color: inherit; }
 
     /* ==========================================================
        每日頁面
@@ -463,7 +464,7 @@
     .dh-mid .ttl { font-family: var(--f-body); font-weight: 700; font-size: 1.15rem; color: var(--ink-2); margin-top: 4px; line-height: 1.35; }
 
     /* ── 路線：照片框 + 虛線 ── */
-    .route { list-style: none; --fw: 150px; position: relative; }
+    .route { list-style: none; --fw: 172px; position: relative; }
 
     .stop {
       display: grid;
@@ -516,7 +517,31 @@
 
     .frame .in { min-height: 0; overflow: hidden; }
     .frame .in svg { display: block; width: 80%; height: 80%; color: var(--ink); }
-    .frame .tape { position: absolute; top: -12px; left: 50%; transform: translateX(-50%) rotate(-4deg); font-size: .72rem; }
+    .frame .tape { position: absolute; top: -12px; left: 50%; transform: translateX(-50%) rotate(-4deg); font-size: .72rem; z-index: 2; }
+
+    /* 照片框 */
+    .frame.photo { padding: 0; background: var(--soft); }
+    .frame.photo .in { background: none; }
+    .frame.photo .in img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .sticker {
+      position: absolute;
+      right: -16px;
+      bottom: -14px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2.5px solid var(--ink);
+      display: grid;
+      place-items: center;
+      transform: rotate(10deg);
+      box-shadow: 2px 2px 0 rgba(44, 71, 145, .15);
+      z-index: 2;
+    }
+
+    .stop.r .sticker { right: auto; left: -16px; transform: rotate(-10deg); }
+    .sticker svg { width: 74%; height: 74%; color: var(--ink); }
 
     .txt { padding: 4px 0 18px; min-width: 0; }
 
@@ -660,6 +685,11 @@
 
     footer .marker { font-size: 1.3rem; color: var(--ink); }
     footer .hand { font-size: 1rem; }
+    .credits { max-width: 780px; margin: 16px auto 0; font-size: .75rem; color: #8a90a2; text-align: left; }
+    .credits summary { cursor: pointer; text-align: center; font-weight: 700; }
+    .credits ul { list-style: none; margin-top: 8px; columns: 2 260px; column-gap: 24px; }
+    .credits li { break-inside: avoid; line-height: 1.5; margin-bottom: 2px; }
+    .credits a { color: var(--ink-2); }
 
     /* ==========================================================
        手機版
@@ -713,6 +743,8 @@
       .route { --fw: 88px; }
       .stop { column-gap: 14px; }
       .frame { border-width: 3px; padding: 4px; }
+      .sticker { width: 36px; height: 36px; right: -12px; bottom: -10px; border-width: 2px; }
+      .stop.r .sticker { left: -12px; }
       .time { font-size: 1.3rem; }
       .txt h3 { font-size: 1.2rem; }
       .txt .notes { font-size: .88rem; }
@@ -1091,12 +1123,16 @@
           <details class="map">
             <summary class="btn">
               <svg aria-hidden="true" style="color:var(--ink)"><use href="#i-map" /></svg>
-              <span>倫敦地鐵圖<small>點開查看</small></span>
+              <span>倫敦地鐵圖<small>Underground · Overground · DLR · Elizabeth line</small></span>
               <span class="arr">→</span>
             </summary>
             <div class="map-img">
-              <a href="tube-map.png" target="_blank" rel="noopener"><img src="tube-map.png" alt="倫敦地鐵路線圖" loading="lazy"></a>
-              <a href="tube-map.png" target="_blank" rel="noopener">開新分頁放大看 ↗</a>
+              <a href="img/tube-map.png" target="_blank" rel="noopener"><img src="img/tube-map.png" alt="倫敦地鐵、Overground、DLR、Elizabeth line 路線圖" loading="lazy" decoding="async" width="3000" height="1584"></a>
+              <div class="map-links">
+                <a href="img/tube-map.png" target="_blank" rel="noopener">開新分頁放大看 ↗</a>
+                <a href="https://content.tfl.gov.uk/standard-tube-map.pdf" target="_blank" rel="noopener">TfL 官方地鐵圖 PDF ↗</a>
+              </div>
+              <div class="credit">地圖：<a href="https://commons.wikimedia.org/wiki/File:London_Underground_Overground_DLR_Crossrail_map.svg" target="_blank" rel="noopener">Sameboat 等 · Wikimedia Commons</a>（CC BY-SA 4.0）</div>
             </div>
           </details>
         </div>
@@ -1110,6 +1146,10 @@
   <footer>
     <div class="marker">London memo diary</div>
     <div class="hand">29 DEC 2026 – 9 JAN 2027 · see you soon, London</div>
+    <details class="credits">
+      <summary>照片來源 Photo credits</summary>
+      <ul id="credits"></ul>
+    </details>
   </footer>
 
   <!-- 回到頂端 -->
@@ -1138,7 +1178,7 @@
       overflow: visible;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.3s, bottom 0.2s;
+      transition: opacity 0.3s;
       background: none;
       z-index: 999;
       perspective: 220px;
@@ -1207,11 +1247,11 @@
         stops: [
           { d: '12/29', t: '23:00', icon: 'plane', title: '桃園機場 T2 出發', notes: ['阿聯酋航空 EK367 → 杜拜'] },
           { move: 'flight', title: 'EK367 · TPE → DXB', sub: '飛行約 9 小時 45 分', tape: 'FLY' },
-          { d: '12/30', t: '04:45', icon: 'suitcase', title: '杜拜 DXB 轉機', notes: ['轉機 3 小時 · 行李直掛', '07:45 EK001 起飛'] },
+          { d: '12/30', t: '04:45', icon: 'suitcase', photo: 'dxb', title: '杜拜 DXB 轉機', notes: ['轉機 3 小時 · 行李直掛', '07:45 EK001 起飛'] },
           { move: 'flight', title: 'EK001 · DXB → LHR', sub: '飛行約 7 小時 55 分', tape: 'FLY' },
-          { t: '11:40', icon: 'plane', title: '抵達倫敦希斯洛機場 T3', notes: ['入境、領行李'], tape: 'HELLO LONDON' },
-          { t: '15:30', icon: 'hotel', title: '飯店 Check-in', notes: ['Cove – Landmark Pinnacle, Canary Wharf'] },
-          { t: '17:00', icon: 'market', title: 'Southbank Centre Winter Market', notes: ['泰晤士河南岸聖誕市集'] },
+          { t: '11:40', icon: 'plane', photo: 'heathrow', title: '抵達倫敦希斯洛機場 T3', notes: ['入境、領行李'], tape: 'HELLO LONDON' },
+          { t: '15:30', icon: 'hotel', photo: 'hotel', title: '飯店 Check-in', notes: ['Cove – Landmark Pinnacle, Canary Wharf'] },
+          { t: '17:00', icon: 'market', photo: 'southbank', title: 'Southbank Centre Winter Market', notes: ['泰晤士河南岸聖誕市集'] },
         ]
       },
       {
@@ -1220,10 +1260,10 @@
         stops: [
           { t: '11:30', icon: 'hotel', title: '飯店出發' },
           { move: 'tube', title: '→ Embankment', sub: '搭地鐵 約 30 min' },
-          { t: '13:00', icon: 'masks', title: 'Cabaret', notes: ['Kit Kat Club at the Playhouse Theatre', '演出約 2 hr 45 min'], todo: 'cabaret' },
+          { t: '13:00', icon: 'masks', photo: 'playhouse', title: 'Cabaret', notes: ['Kit Kat Club at the Playhouse Theatre', '演出約 2 hr 45 min'], todo: 'cabaret' },
           { move: 'tube', title: '16:00 返回飯店', sub: '搭地鐵 約 40 min' },
           { t: '16:40', icon: 'meal', title: '飯店休息 · 吃晚餐' },
-          { t: '待定', icon: 'fireworks', title: '跨年煙火觀賞區', notes: ['入場入口：Charing Cross 或 Embankment'], warn: '沒辦法從南岸過橋通過', todo: 'nye', tape: 'HAPPY NEW YEAR' },
+          { t: '待定', icon: 'fireworks', photo: 'fireworks', title: '跨年煙火觀賞區', notes: ['入場入口：Charing Cross 或 Embankment'], warn: '沒辦法從南岸過橋通過', todo: 'nye', tape: 'HAPPY NEW YEAR' },
         ]
       },
       {
@@ -1232,9 +1272,9 @@
         stops: [
           { t: '14:00', icon: 'hotel', title: '飯店出發' },
           { move: 'tube', title: '→ Green Park', sub: '搭地鐵 約 30 min' },
-          { t: '15:00', icon: 'parade', title: '元旦遊行 New Year’s Day Parade', notes: ['找觀賞位置（Piccadilly 或 Regent Street）', '遊行時間 13:00 ~ 16:30'] },
-          { t: '16:30', icon: 'arcade', title: 'Covent Garden' },
-          { t: '18:30', icon: 'clapper', title: 'Leicester Square' },
+          { t: '15:00', icon: 'parade', photo: 'parade', title: '元旦遊行 New Year’s Day Parade', notes: ['找觀賞位置（Piccadilly 或 Regent Street）', '遊行時間 13:00 ~ 16:30'] },
+          { t: '16:30', icon: 'arcade', photo: 'covent', title: 'Covent Garden' },
+          { t: '18:30', icon: 'clapper', photo: 'leicester', title: 'Leicester Square' },
         ]
       },
       {
@@ -1243,8 +1283,8 @@
         stops: [
           { t: '12:00', icon: 'hotel', title: '飯店出發' },
           { move: 'tube', title: '→ Notting Hill Gate', sub: '搭地鐵 約 40 min' },
-          { t: '13:00', icon: 'camera', title: 'Portobello Road Market', notes: ['古董、復古服飾、二手商品'] },
-          { t: '15:30', icon: 'houses', title: 'Notting Hill 街區散步' },
+          { t: '13:00', icon: 'camera', photo: 'portobello', title: 'Portobello Road Market', notes: ['古董、復古服飾、二手商品'] },
+          { t: '15:30', icon: 'houses', photo: 'nottinghill', title: 'Notting Hill 街區散步' },
         ]
       },
       {
@@ -1253,9 +1293,9 @@
         stops: [
           { t: '11:00', icon: 'hotel', title: '飯店出發' },
           { move: 'tube', title: '→ Hoxton', sub: '搭地鐵 約 20 min' },
-          { t: '11:30', icon: 'flower', title: 'Columbia Road Flower Market', opt: '可去可不去' },
-          { t: '14:00', icon: 'hanger', title: 'Brick Lane', notes: ['復古服飾、二手商品、街頭小吃'] },
-          { t: '18:00', icon: 'market', title: 'Old Spitalfields Market', notes: ['室內市集、設計小物、服飾'] },
+          { t: '11:30', icon: 'flower', photo: 'columbia', title: 'Columbia Road Flower Market', opt: '可去可不去' },
+          { t: '14:00', icon: 'hanger', photo: 'bricklane', title: 'Brick Lane', notes: ['復古服飾、二手商品、街頭小吃'] },
+          { t: '18:00', icon: 'market', photo: 'spitalfields', title: 'Old Spitalfields Market', notes: ['室內市集、設計小物、服飾'] },
         ]
       },
       {
@@ -1264,9 +1304,9 @@
         stops: [
           { t: '11:00', icon: 'hotel', title: '飯店出發' },
           { move: 'tube', title: '→ Tottenham Court Rd', sub: '搭地鐵 約 20 min' },
-          { t: '11:30', icon: 'museum', title: 'British Museum 大英博物館', notes: ['埃及館、羅塞塔石碑、希臘羅馬展區、大中庭', '建議預留 2.5 – 3 小時'] },
-          { t: '16:30', icon: 'trafalgar', title: 'Trafalgar Square' },
-          { t: '17:00', icon: 'lantern', title: 'Soho', notes: ['Carnaby Street', 'Chinatown'] },
+          { t: '11:30', icon: 'museum', photo: 'britishmuseum', title: 'British Museum 大英博物館', notes: ['埃及館、羅塞塔石碑、希臘羅馬展區、大中庭', '建議預留 2.5 – 3 小時'] },
+          { t: '16:30', icon: 'trafalgar', photo: 'trafalgar', title: 'Trafalgar Square' },
+          { t: '17:00', icon: 'lantern', photo: 'soho', title: 'Soho', notes: ['Carnaby Street', 'Chinatown'] },
         ]
       },
       {
@@ -1275,11 +1315,11 @@
         stops: [
           { t: '11:00', icon: 'hotel', title: '飯店出發' },
           { move: 'tube', title: '→ King’s Cross St Pancras', sub: '搭地鐵 約 45 min' },
-          { t: '11:45', icon: 'train', title: 'King’s Cross → York', notes: ['搭 LNER 直達火車'] },
+          { t: '11:45', icon: 'train', photo: 'kingscross', title: 'King’s Cross → York', notes: ['搭 LNER 直達火車'] },
           { move: 'rail', title: 'LNER 直達 York', sub: '約 2 hr', tape: 'LNER' },
-          { t: '13:45', icon: 'minster', title: '約克大教堂 York Minster' },
-          { t: '14:30', icon: 'houses', title: 'The Shambles' },
-          { t: '16:30', icon: 'wall', title: '約克城牆 City Walls', notes: ['老城區散步'] },
+          { t: '13:45', icon: 'minster', photo: 'yorkminster', title: '約克大教堂 York Minster' },
+          { t: '14:30', icon: 'houses', photo: 'shambles', title: 'The Shambles' },
+          { t: '16:30', icon: 'wall', photo: 'yorkwalls', title: '約克城牆 City Walls', notes: ['老城區散步'] },
           { t: '17:30', icon: 'train', title: 'York → King’s Cross', notes: ['搭 LNER 直達火車 約 2 hr'] },
         ]
       },
@@ -1289,8 +1329,8 @@
         stops: [
           { t: '11:00', icon: 'hotel', title: '飯店出發' },
           { move: 'tube', title: '→ South Kensington', sub: '搭地鐵 約 40 min' },
-          { t: '11:40', icon: 'dino', title: 'Natural History Museum 自然史博物館' },
-          { t: '15:30', icon: 'vase', title: 'V&A Museum' },
+          { t: '11:40', icon: 'dino', photo: 'nhm', title: 'Natural History Museum 自然史博物館' },
+          { t: '15:30', icon: 'vase', photo: 'va', title: 'V&A Museum' },
           { t: '18:30', icon: 'pin', title: '出發前往 Empress Museum' },
           { move: 'tube', title: '→ Empress Museum', sub: '搭地鐵 約 30 min' },
           { t: '19:30', icon: 'tent', title: 'COME ALIVE!', notes: ['Empress Museum', '可以提前抵達參觀', '演出約 100 min'], todo: 'comealive', tape: 'SHOWTIME' },
@@ -1308,11 +1348,11 @@
           { t: '10:00', icon: 'suitcase', title: '飯店 Check-out' },
           { t: '10:30', icon: 'hotel', title: '飯店出發' },
           { move: 'tube', title: '→ Liverpool Street', sub: '搭地鐵 約 10 min' },
-          { t: '11:00', icon: 'train', title: 'Liverpool Street → Stansted Airport' },
+          { t: '11:00', icon: 'train', photo: 'liverpoolst', title: 'Liverpool Street → Stansted Airport' },
           { move: 'rail', title: 'Stansted Express', sub: '約 50 min', tape: 'EXPRESS' },
-          { t: '12:00', icon: 'plane', title: '抵達斯坦斯特機場 STN' },
+          { t: '12:00', icon: 'plane', photo: 'stansted', title: '抵達斯坦斯特機場 STN' },
           { t: '14:05', icon: 'plane', title: 'EK066 起飛 → 杜拜', notes: ['飛行約 6 小時 55 分'] },
-          { d: '1/9', t: '01:00', icon: 'suitcase', title: '杜拜 DXB 轉機', notes: ['轉機 2 小時 40 分 · 行李直掛', '03:40 EK366 起飛'] },
+          { d: '1/9', t: '01:00', icon: 'suitcase', photo: 'dxb', title: '杜拜 DXB 轉機', notes: ['轉機 2 小時 40 分 · 行李直掛', '03:40 EK366 起飛'] },
           { move: 'flight', title: 'EK366 · DXB → TPE', sub: '飛行約 7 小時 55 分', tape: 'FLY' },
           { d: '1/9', t: '15:35', icon: 'home', title: '抵達桃園機場 T2', tape: 'HOME' },
         ]
@@ -1329,6 +1369,35 @@
       { id: 'comealive', text: 'Come Alive! 購票', done: false, ticket: true },
       { id: 'nye', text: '跨年煙火購票', done: true, ticket: true },
     ];
+
+    /* 照片（存放在 img/places/，來自 Wikimedia Commons，需標示作者與授權）—— 由下方自動填入 */
+    const PHOTOS = {
+      southbank: {"alt": "South Bank 泰晤士河南岸", "by": "John Sutton", "lic": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Festival_Pier_and_the_South_Bank_-_geograph.org.uk_-_6387334.jpg", "w": 480, "h": 360},
+      playhouse: {"alt": "Playhouse Theatre", "by": "Robert Lamb", "lic": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:View_of_the_Playhouse_Theatre_from_Northumberland_Avenue_-_geograph.org.uk_-_5073038.jpg", "w": 480, "h": 321},
+      fireworks: {"alt": "倫敦眼跨年煙火", "by": "sergejf", "lic": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:London_Eye_-_New_Year_2020_Fireworks.jpg", "w": 480, "h": 320},
+      parade: {"alt": "倫敦元旦遊行", "by": "garryknight", "lic": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:LNYDP_2019_Preview.jpg", "w": 320, "h": 480},
+      covent: {"alt": "Covent Garden", "by": "Dietmar Rabich", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:London,_Covent_Garden_--_2016_--_4878.jpg", "w": 480, "h": 360},
+      leicester: {"alt": "Leicester Square Odeon", "by": "Elliott Brown from Birmingham, United Kingdom", "lic": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Odeon_Leicester_Square_-_Leicester_Square,_London_(4039143897).jpg", "w": 480, "h": 360},
+      portobello: {"alt": "Portobello Road Market", "by": "Katrin Gilger", "lic": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Portobello_Road_Market_-_Notting_Hill_(3787987049).jpg", "w": 480, "h": 360},
+      nottinghill: {"alt": "Notting Hill 彩色房子", "by": "Bex Walton", "lic": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Colourful_houses_in_Lancaster_Road,_Notting_Hill_2020-07-05.jpg", "w": 480, "h": 360},
+      columbia: {"alt": "Columbia Road Flower Market", "by": "Jorge Royan", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:London_-_Columbia_Flower_Market_-_2164.jpg", "w": 320, "h": 480},
+      bricklane: {"alt": "Brick Lane", "by": "Reading Tom from Reading, UK", "lic": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Brick_Lane_(6847591966).jpg", "w": 360, "h": 480},
+      spitalfields: {"alt": "Old Spitalfields Market", "by": "Acabashi", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Spitalfields_Market_interior_Tower_Hamlets_London_England_01.jpg", "w": 480, "h": 309},
+      britishmuseum: {"alt": "大英博物館大中庭", "by": "Diliff", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:British_Museum_Great_Court,_London,_UK_-_Diliff.jpg", "w": 480, "h": 471},
+      trafalgar: {"alt": "Trafalgar Square", "by": "Quentin UK", "lic": "CC BY 3.0", "url": "https://commons.wikimedia.org/wiki/File:Trafalgar_Square,_Nelson%27s_Column_-_panoramio.jpg", "w": 480, "h": 480},
+      soho: {"alt": "Carnaby Street", "by": "SisterLondon", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Carnaby_London.jpg", "w": 480, "h": 320},
+      kingscross: {"alt": "King's Cross 車站", "by": "Colin", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:King%27s_Cross_Western_Concourse_-_central_position.jpg", "w": 480, "h": 319},
+      yorkminster: {"alt": "約克大教堂", "by": "Dashwortley", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:York_Minster_from_South_West.jpg", "w": 480, "h": 360},
+      shambles: {"alt": "The Shambles", "by": "John M Wheatley", "lic": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:The_Shambles,_York_-_geograph.org.uk_-_2971409.jpg", "w": 480, "h": 360},
+      yorkwalls: {"alt": "約克城牆", "by": "Malcolmxl5", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Tower_34_Lathorpe_Tower_York_03.jpg", "w": 480, "h": 360},
+      nhm: {"alt": "自然史博物館 Hintze Hall", "by": "APK", "lic": "CC BY 4.0", "url": "https://commons.wikimedia.org/wiki/File:Hintze_Hall,_Natural_History_Museum,_London_-_5.jpg", "w": 391, "h": 480},
+      va: {"alt": "V&A Museum", "by": "APK", "lic": "CC BY 4.0", "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_the_Victoria_and_Albert_Museum_in_2026.jpg", "w": 480, "h": 389},
+      hotel: {"alt": "Landmark Pinnacle", "by": "Ethan Doyle White", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:The_Landmark_Pinnacle,_Canary_Wharf_(01).jpg", "w": 337, "h": 480},
+      liverpoolst: {"alt": "Liverpool Street 車站", "by": "Steve Daniels", "lic": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:The_concourse_at_Liverpool_Street_Station_-_geograph.org.uk_-_3300445.jpg", "w": 480, "h": 313},
+      stansted: {"alt": "斯坦斯特機場", "by": "Richard Vince", "lic": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Terminal_building,_Stansted_Airport_-_geograph.org.uk_-_4908805.jpg", "w": 480, "h": 360},
+      heathrow: {"alt": "希斯洛機場 T3", "by": "Mertbiol", "lic": "CC0", "url": "https://commons.wikimedia.org/wiki/File:G-EUUY_-_British_Airways_A320_on_stand_at_London_Heathrow_Terminal_3.jpg", "w": 480, "h": 287},
+      dxb: {"alt": "杜拜機場 T3", "by": "Chris Olszewski", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Dubai_International_Airport_interior_of_Terminal_3,_2019,_04.jpg", "w": 480, "h": 360}
+    };
 
     const TRIP_START = '2026-12-29';
     const TRIP_END = '2027-01-09';
@@ -1431,10 +1500,15 @@
         s.opt ? `<span class="tag opt">${esc(s.opt)}</span>` : ''
       ].join('');
       const tbd = /待定|XX/i.test(s.t);
+      const ph = s.photo && PHOTOS[s.photo];
+      const inner = ph
+        ? `<img src="img/places/${s.photo}.jpg" alt="${esc(ph.alt || s.title)}" loading="lazy" decoding="async" width="${ph.w || 720}" height="${ph.h || 480}" style="object-position:${ph.pos || 'center'}">`
+        : icon(s.icon || 'pin');
       return `<li class="stop ${side}${last ? ' last' : ''}">
-        <div class="fcol"><div class="frame" style="--rot:${ROTS[i % ROTS.length]}deg">
+        <div class="fcol"><div class="frame${ph ? ' photo' : ''}" style="--rot:${ROTS[i % ROTS.length]}deg">
           ${s.tape ? `<span class="tape">${esc(s.tape)}</span>` : ''}
-          <div class="in">${icon(s.icon || 'pin')}</div>
+          <div class="in">${inner}</div>
+          ${ph ? `<span class="sticker">${icon(s.icon || 'pin')}</span>` : ''}
         </div></div>
         <div class="txt">
           <div class="when">${s.d ? `<span class="dtag">${esc(s.d)}</span>` : ''}<span class="time${tbd ? ' tbd' : ''}">${esc(s.t)}</span></div>
@@ -1521,6 +1595,9 @@
     document.getElementById('days').innerHTML = DAYS.map(dayHTML).join('');
     renderTodos();
 
+    document.getElementById('credits').innerHTML = Object.values(PHOTOS).map(p =>
+      `<li>${esc(p.alt)}：<a href="${p.url}" target="_blank" rel="noopener">${esc(p.by || 'Wikimedia Commons')}</a>（${esc(p.lic)}）</li>`).join('');
+
     /* 倒數 */
     (function () {
       const el = document.getElementById('countdown');
@@ -1544,7 +1621,13 @@
           if (!en.isIntersecting) return;
           links.forEach(a => a.classList.remove('active'));
           const a = map.get(en.target.id);
-          if (a) { a.classList.add('active'); a.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+          if (a) {
+            a.classList.add('active');
+            /* 只橫向捲動導覽列本身，不要動到整頁的捲動 */
+            const ul = a.closest('ul');
+            const left = a.offsetLeft - (ul.clientWidth - a.offsetWidth) / 2;
+            if (ul.scrollWidth > ul.clientWidth) ul.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+          }
         });
       }, { rootMargin: '-45% 0px -50% 0px' });
       map.forEach((a, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
@@ -1555,14 +1638,20 @@
       const btn = document.getElementById('back-top');
       const footer = document.querySelector('footer');
       const GAP = 16;
+      let ticking = false, lastBottom = '';
       function update() {
+        ticking = false;
         btn.classList.toggle('visible', window.scrollY > 300);
         const footerTop = footer.getBoundingClientRect().top;
         const vh = window.innerHeight;
-        btn.style.bottom = footerTop < vh ? (vh - footerTop + GAP) + 'px' : '2rem';
+        const bottom = footerTop < vh ? Math.round(vh - footerTop + GAP) + 'px' : '2rem';
+        if (bottom !== lastBottom) { btn.style.bottom = bottom; lastBottom = bottom; }
       }
-      window.addEventListener('scroll', update, { passive: true });
-      window.addEventListener('resize', update);
+      /* 每個畫面最多更新一次，避免捲動卡頓 */
+      function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      update();
       const inner = btn.querySelector('.btn-inner');
       btn.addEventListener('click', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });

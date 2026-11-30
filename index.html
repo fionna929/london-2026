@@ -334,7 +334,7 @@
     /* ── 住宿 ── */
     .stay {
       display: grid;
-      grid-template-columns: 150px 1fr;
+      grid-template-columns: 200px 1fr;
       gap: 22px;
       align-items: center;
     }
@@ -464,7 +464,7 @@
     .dh-mid .ttl { font-family: var(--f-body); font-weight: 700; font-size: 1.15rem; color: var(--ink-2); margin-top: 4px; line-height: 1.35; }
 
     /* ── 路線：照片框 + 虛線 ── */
-    .route { list-style: none; --fw: 172px; position: relative; }
+    .route { list-style: none; --fw: 230px; position: relative; }
 
     .stop {
       display: grid;
@@ -689,9 +689,9 @@
 
     .thumb {
       display: block;
-      width: 118px;
+      width: 160px;
       background: #fff;
-      padding: 5px 5px 4px;
+      padding: 6px 6px 4px;
       border: 1px solid #e3e7f1;
       box-shadow: 2px 3px 8px rgba(44, 71, 145, .14);
       transform: rotate(var(--r, -2deg));
@@ -732,7 +732,7 @@
 
     .idea {
       display: grid;
-      grid-template-columns: 112px 1fr;
+      grid-template-columns: 140px 1fr;
       gap: 12px;
       align-items: start;
       background: #fff;
@@ -742,7 +742,7 @@
       box-shadow: 3px 4px 0 rgba(44, 71, 145, .12);
     }
 
-    .idea img, .idea-ico { width: 112px; height: 112px; object-fit: cover; display: block; background: var(--soft); }
+    .idea img, .idea-ico { width: 140px; height: 140px; object-fit: cover; display: block; background: var(--soft); }
     .idea-ico { display: grid; place-items: center; }
     .idea-ico svg { width: 60%; height: 60%; color: var(--ink); fill: none; stroke: currentColor; stroke-width: 2.4; }
     .idea h4 { font-family: var(--f-hand); font-weight: 400; font-size: 1.15rem; line-height: 1.25; text-transform: uppercase; }
@@ -752,7 +752,7 @@
     .collage { display: flex; justify-content: center; align-items: flex-start; gap: 4px; margin: 26px 0 6px; flex-wrap: wrap; }
 
     .pola {
-      width: 138px;
+      width: 152px;
       background: #fff;
       padding: 7px 7px 6px;
       box-shadow: 2px 4px 12px rgba(44, 71, 145, .18);
@@ -779,6 +779,51 @@
     .tip b small { font-family: var(--f-body); font-weight: 700; color: var(--ink-2); margin-left: 6px; font-size: .8rem; letter-spacing: 0; }
     .tip p { font-size: .86rem; color: #4b5060; margin-top: 3px; line-height: 1.5; }
     .tip a { color: var(--ink-2); font-weight: 700; }
+
+    /* ── 照片放大檢視 ── */
+    [data-photo] { cursor: zoom-in; }
+    [data-photo]:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+
+    .viewer {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(20, 28, 56, .88);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      cursor: zoom-out;
+    }
+
+    .viewer[hidden] { display: none; }
+
+    .viewer figure {
+      background: #fff;
+      padding: 10px 10px 8px;
+      max-width: min(1100px, 100%);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .35);
+      transform: rotate(-.6deg);
+    }
+
+    .viewer img { display: block; max-width: 100%; max-height: calc(100vh - 130px); max-height: calc(100dvh - 130px); width: auto; height: auto; margin: 0 auto; }
+    .viewer figcaption { margin-top: 8px; text-align: center; color: var(--ink); line-height: 1.35; }
+    .viewer figcaption b { display: block; font-family: var(--f-hand); font-weight: 400; font-size: 1.3rem; }
+    .viewer figcaption small { display: block; font-size: .72rem; color: #8a90a2; }
+
+    .viewer-close {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--ink);
+      font-size: 1.8rem;
+      line-height: 1;
+      cursor: pointer;
+    }
 
     /* 頁尾裝飾 */
     .page-foot {
@@ -840,7 +885,7 @@
 
       .sec-title .big { font-size: 1.7rem; }
       .passes, .info-row { grid-template-columns: 1fr; }
-      .stay { grid-template-columns: 96px 1fr; gap: 14px; }
+      .stay { grid-template-columns: 120px 1fr; gap: 14px; }
       .stay h3 { font-size: 1.15rem; }
 
       .dh { grid-template-columns: 1fr auto; gap: 12px; }
@@ -855,7 +900,7 @@
       .dh-mid .ttl { font-size: 1rem; }
       .dh .cal-grid { grid-template-columns: repeat(7, 18px); font-size: .7rem; line-height: 17px; }
 
-      .route { --fw: 88px; }
+      .route { --fw: 124px; }
       .stop { column-gap: 14px; }
       .frame { border-width: 3px; padding: 4px; }
       .sticker { width: 36px; height: 36px; right: -12px; bottom: -10px; border-width: 2px; }
@@ -872,11 +917,11 @@
       .freeday { grid-template-columns: 1fr; }
       .memo { font-size: .82rem; padding: 5px 10px; }
       .memo > div { grid-template-columns: 1fr; gap: 0; }
-      .thumb { width: 96px; }
+      .thumb { width: calc(50% - 4px); }
       .thumbs { gap: 8px; }
       .ideas { grid-template-columns: 1fr; }
-      .idea { grid-template-columns: 88px 1fr; }
-      .idea img, .idea-ico { width: 88px; height: 88px; }
+      .idea { grid-template-columns: 110px 1fr; }
+      .idea img, .idea-ico { width: 110px; height: 110px; }
       .pola { width: 31%; max-width: 118px; }
       .pola span { font-size: .95rem; }
       .pola:nth-child(n+4) { display: none; }
@@ -1293,6 +1338,15 @@
       <ul id="credits"></ul>
     </details>
   </footer>
+
+  <!-- 照片放大檢視 -->
+  <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="照片">
+    <button class="viewer-close" type="button" aria-label="關閉">×</button>
+    <figure>
+      <img id="viewer-img" alt="">
+      <figcaption><b id="viewer-cap"></b><small id="viewer-credit"></small></figcaption>
+    </figure>
+  </div>
 
   <!-- 回到頂端 -->
   <button id="back-top" aria-label="回到頂端">
@@ -1736,7 +1790,7 @@
       const tbd = /待定|XX/i.test(s.t);
       const ph = s.photo && PHOTOS[s.photo];
       const inner = ph
-        ? `<img src="img/places/${s.photo}.jpg" alt="${esc(ph.alt || s.title)}" loading="lazy" decoding="async" width="${ph.w || 720}" height="${ph.h || 480}" style="object-position:${ph.pos || 'center'}">`
+        ? `<img src="img/places/${s.photo}.jpg" data-photo="${s.photo}" tabindex="0" role="button" aria-label="放大照片：${esc(ph.alt || s.title)}" alt="${esc(ph.alt || s.title)}" loading="lazy" decoding="async" width="${ph.w || 720}" height="${ph.h || 480}" style="object-position:${ph.pos || 'center'}">`
         : icon(s.icon || 'pin');
       return `<li class="stop ${side}${last ? ' last' : ''}">
         <div class="fcol"><div class="frame${ph ? ' photo' : ''}" style="--rot:${ROTS[i % ROTS.length]}deg">
@@ -1767,7 +1821,7 @@
       const list = (keys || []).filter(k => PHOTOS[k]);
       if (!list.length) return '';
       return `<div class="thumbs">${list.map((k, i) => `
-        <a class="thumb" href="img/places/${k}.jpg" target="_blank" rel="noopener" style="--r:${i % 2 ? 2.5 : -2.5}deg">
+        <a class="thumb" href="img/places/full/${k}.jpg" data-photo="${k}" target="_blank" rel="noopener" style="--r:${i % 2 ? 2.5 : -2.5}deg">
           <img src="img/places/${k}.jpg" alt="${esc(PHOTOS[k].alt)}" loading="lazy" decoding="async" width="${PHOTOS[k].w}" height="${PHOTOS[k].h}">
           <span>${esc(PHOTOS[k].alt)}</span>
         </a>`).join('')}</div>`;
@@ -1785,7 +1839,7 @@
       return `<div class="ideas">${ideas.map((it, i) => {
         const ph = PHOTOS[it.photo];
         return `<div class="idea" style="--r:${[-1.5, 1.2, -0.8, 1.6, -1.2][i % 5]}deg">
-          ${ph ? `<img src="img/places/${it.photo}.jpg" alt="${esc(ph.alt)}" loading="lazy" decoding="async" width="${ph.w}" height="${ph.h}">` : `<div class="idea-ico">${icon('pin')}</div>`}
+          ${ph ? `<img src="img/places/${it.photo}.jpg" data-photo="${it.photo}" tabindex="0" role="button" alt="${esc(ph.alt)}" loading="lazy" decoding="async" width="${ph.w}" height="${ph.h}">` : `<div class="idea-ico">${icon('pin')}</div>`}
           <div><h4>${esc(it.title)}</h4><p>${esc(it.text)}</p></div>
         </div>`;
       }).join('')}</div>`;
@@ -1874,7 +1928,7 @@
       ['phonebox', 'Phone Box', 5, '-6px'], ['londoneye', 'London Eye', -4, '4px']
     ].filter(([k]) => PHOTOS[k]).map(([k, cap, r, y]) =>
       `<figure class="pola" style="--r:${r}deg;--y:${y}"><span class="tape"></span>
-        <img src="img/places/${k}.jpg" alt="${esc(PHOTOS[k].alt)}" decoding="async" width="${PHOTOS[k].w}" height="${PHOTOS[k].h}">
+        <img src="img/places/${k}.jpg" data-photo="${k}" tabindex="0" role="button" alt="${esc(PHOTOS[k].alt)}" decoding="async" width="${PHOTOS[k].w}" height="${PHOTOS[k].h}">
         <span>${cap}</span></figure>`).join('');
 
     document.getElementById('credits').innerHTML = Object.values(PHOTOS).map(p =>
@@ -1913,6 +1967,43 @@
         });
       }, { rootMargin: '-45% 0px -50% 0px' });
       map.forEach((a, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+    })();
+
+    /* 照片放大檢視 */
+    (function () {
+      const viewer = document.getElementById('viewer');
+      const img = document.getElementById('viewer-img');
+      let lastFocus = null;
+      function open(key) {
+        const p = PHOTOS[key];
+        if (!p) return;
+        lastFocus = document.activeElement;
+        img.onerror = () => { img.onerror = null; img.src = `img/places/${key}.jpg`; };
+        img.src = `img/places/full/${key}.jpg`;
+        img.alt = p.alt;
+        document.getElementById('viewer-cap').textContent = p.alt;
+        document.getElementById('viewer-credit').textContent = `Photo: ${p.by || 'Wikimedia Commons'} · ${p.lic}`;
+        viewer.hidden = false;
+        document.body.style.overflow = 'hidden';
+        viewer.querySelector('.viewer-close').focus();
+      }
+      function close() {
+        viewer.hidden = true;
+        img.removeAttribute('src');
+        document.body.style.overflow = '';
+        if (lastFocus) lastFocus.focus({ preventScroll: true });
+      }
+      document.addEventListener('click', e => {
+        const el = e.target.closest('[data-photo]');
+        if (el && !viewer.contains(el)) { e.preventDefault(); open(el.dataset.photo); return; }
+        if (!viewer.hidden && viewer.contains(e.target)) close();
+      });
+      document.addEventListener('keydown', e => {
+        if (!viewer.hidden && e.key === 'Escape') close();
+        else if (viewer.hidden && (e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('img[data-photo]')) {
+          e.preventDefault(); open(e.target.dataset.photo);
+        }
+      });
     })();
 
     /* 回到頂端 */
